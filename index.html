@@ -572,17 +572,6 @@
     margin-bottom: 0;
   }
 
-  .modal-header--db {
-    position: relative;
-    text-align: center;
-    padding-left: 52px;
-    padding-right: 52px;
-  }
-
-  .modal-header--db .modal-title {
-    margin-bottom: 0;
-  }
-
   .modal-close {
     position: absolute;
     top: 24px;
@@ -884,29 +873,6 @@
     color: var(--accent);
   }
 
-  /* ML ensemble popup */
-  .ml-popup .modal-overview {
-    font-size: 14px;
-    line-height: 1.82;
-  }
-
-  .ml-popup .detail-list li {
-    font-size: 13px;
-  }
-
-  .ml-popup .metrics {
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  }
-
-  .ml-popup .metric-value {
-    font-size: 24px;
-  }
-
-  .ml-popup .metric-label {
-    font-size: 10px;
-    line-height: 1.5;
-  }
-
   /* Coffee selection popup */
   .coffee-popup .modal-overview {
     font-size: 14px;
@@ -1151,61 +1117,6 @@
     color: var(--text-soft);
   }
 
-  .ml-findings-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .ml-finding-card {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: rgba(var(--bg-rgb), 0.72);
-    padding: 12px;
-  }
-
-  .ml-finding-card h4 {
-    font-family: var(--font-display);
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.35;
-    margin: 0 0 6px;
-    color: var(--text);
-  }
-
-  .ml-finding-card p {
-    font-size: 12px;
-    line-height: 1.65;
-    color: var(--text-soft);
-  }
-
-  .ml-visual-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .ml-visual-grid .img-placeholder {
-    aspect-ratio: 16 / 10;
-    align-items: flex-start;
-    justify-content: flex-start;
-    text-transform: none;
-    letter-spacing: 0.02em;
-    padding: 12px;
-    gap: 6px;
-  }
-
-  .ml-visual-grid .img-placeholder span {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text);
-  }
-
-  .ml-visual-grid .img-placeholder figcaption {
-    font-size: 11px;
-    line-height: 1.6;
-    color: var(--muted);
-  }
-
   @media (max-width: 720px) {
     .uhi-methods-split {
       grid-template-columns: 1fr;
@@ -1227,14 +1138,6 @@
       display: block;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-    }
-
-    .ml-findings-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .ml-visual-grid {
-      grid-template-columns: 1fr;
     }
 
     .met-popup .met-stage-flow {
@@ -1538,201 +1441,6 @@
     top: 2px;
   }
 
-  /* Restaurant DB architecture visualization */
-  .db-popup .arch-lanes {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 12px;
-  }
-
-  .db-popup .arch-erd-grid {
-    display: grid;
-    grid-template-columns: 1.45fr 1.1fr;
-    gap: 18px;
-    align-items: start;
-  }
-
-  .db-popup .arch-step {
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: rgba(var(--bg-rgb), 0.55);
-    padding: 10px 12px;
-    min-height: 88px;
-  }
-
-  .db-popup .arch-step-title {
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 6px;
-  }
-
-  .db-popup .arch-step-desc {
-    font-size: 12px;
-    color: var(--text-soft);
-    line-height: 1.55;
-  }
-
-  .db-popup .arch-lane-col {
-    display: grid;
-    gap: 10px;
-    align-content: start;
-  }
-
-  .db-popup .arch-connector {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    color: var(--muted);
-    min-height: 20px;
-    letter-spacing: 0.04em;
-  }
-
-  .db-popup .arch-arrow {
-    font-size: 18px;
-    color: var(--muted);
-    line-height: 1;
-    text-align: center;
-  }
-
-  .db-popup .erd-figure {
-    margin: 0 auto;
-    max-width: 520px;
-    width: 100%;
-    padding: 8px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--surface);
-  }
-
-  .db-popup .erd-image {
-    width: 100%;
-    height: auto;
-    display: block;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    background: var(--surface);
-  }
-
-  .db-popup .sample-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-    gap: 12px;
-    align-items: start;
-  }
-
-  .db-popup .sample-card {
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--surface);
-    padding: 10px;
-    min-width: 0;
-  }
-
-  .db-popup .sample-title {
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 8px;
-  }
-
-  .db-popup .sample-table-wrap {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .db-popup .sample-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 11px;
-    color: var(--text-soft);
-  }
-
-  .db-popup .sample-table th,
-  .db-popup .sample-table td {
-    border-bottom: 1px solid var(--border);
-    padding: 6px 5px;
-    text-align: left;
-    vertical-align: top;
-    white-space: nowrap;
-  }
-
-  .db-popup .sample-table th {
-    font-size: 10px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-weight: 500;
-  }
-
-  .db-popup .sample-placeholder {
-    border: 1px dashed var(--border);
-    border-radius: 6px;
-    padding: 14px;
-    font-size: 12px;
-    line-height: 1.6;
-    color: var(--muted);
-    background: rgba(var(--shadow-rgb), 0.06);
-  }
-
-  .db-popup .figure-shell {
-    margin-top: 10px;
-    border: 1px dashed var(--border);
-    border-radius: 8px;
-    min-height: 170px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    color: var(--muted);
-    font-size: 12px;
-    text-align: center;
-    background: rgba(var(--shadow-rgb), 0.04);
-  }
-
-  .db-popup .sample-image {
-    width: 100%;
-    height: auto;
-    display: block;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: rgba(var(--shadow-rgb), 0.06);
-  }
-
-  .db-popup .sample-image--table1 {
-    min-height: 360px;
-    object-fit: contain;
-    background: var(--surface);
-  }
-
-  .db-popup .sample-image-stack {
-    display: grid;
-    gap: 8px;
-  }
-
-  @media (max-width: 860px) {
-    .db-popup .arch-erd-grid {
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .db-popup .arch-lanes {
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .db-popup .sample-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .db-popup .arch-connector {
-      min-height: 0;
-    }
-  }
-
   /* Tags in modal */
   .modal-tags {
     display: flex;
@@ -1919,6 +1627,6 @@
   defer
 ></script>
 <script src="js/i18n.js?v=3" defer></script>
-<script src="js/projects.js?v=51" defer></script>
+<script src="js/projects.js?v=52" defer></script>
 </body>
 </html>

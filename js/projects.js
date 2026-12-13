@@ -367,8 +367,7 @@
     const modalHeaderClass =
       'modal-header' +
       (hideModalHeading ? ' modal-header--minimal' : '') +
-      (p.id === 'lobster' ? ' modal-header--lobster' : '') +
-      (p.id === 'db' ? ' modal-header--db' : '');
+      (p.id === 'lobster' ? ' modal-header--lobster' : '');
     const modalHeadingHtml = hideModalHeading
       ? ''
       : `
