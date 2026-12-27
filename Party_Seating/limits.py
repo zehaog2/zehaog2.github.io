@@ -35,11 +35,20 @@ class Limited(Exception):
         self.wait, self.busy = max(1, int(wait)), busy
 
 
-def _shared_get(key):
-    try:
-        return shared.get(key)
-    except Exception:  # unreachable, over its allowance, or not installed
+def _shared_get(key, sure=False):
+    """Failed reads get a second try. With `sure`, so do empty ones: a hiccup must not look like zero."""
+    if shared is None:
         return None
+    for last in (False, True):
+        try:
+            value = shared.get(key)
+            if value is not None or last or not sure:
+                return value
+        except Exception:  # unreachable or over its allowance
+            pass
+        if not last:
+            time.sleep(0.1)
+    return None
 
 
 def _get(key):
@@ -54,10 +63,17 @@ def _set(key, value, ttl):
     for old in [k for k, (_, expiry) in list(local.items()) if expiry < time.time()]:
         local.pop(old, None)
     local[key] = (value, time.time() + ttl)
-    try:
-        shared.set(key, value, {"ttl": ttl})
-    except Exception:
-        pass
+    for _ in range(2):
+        try:
+            return shared.set(key, value, {"ttl": ttl})
+        except Exception:
+            pass
+
+
+def _spent(key):
+    """Seconds counted so far. Totals only grow during a day, so the higher copy is the right one."""
+    value, expiry = local.get(key, (0, 0))
+    return max(_shared_get(key, sure=True) or 0, value if time.time() < expiry else 0)
 
 
 def _delete(key):
@@ -91,8 +107,8 @@ def allowance(address, worst):
     all_used = Limited("The optimizer has used up today's free computing time. It resets at midnight UTC.", left)
     share_used = Limited("You have used your share of today's computing time. It resets at midnight UTC.", left)
 
-    def refuse_if(key, hold, error, test):
-        if test(_get(key)):
+    def refuse_if(key, hold, error, over):
+        if over:
             if len(refused) > 5000:
                 refused.clear()
             refused[key] = min(time.time() + hold, midnight.timestamp())
@@ -104,9 +120,9 @@ def allowance(address, worst):
     if time.time() < local.get(SLOT, (None, 0))[1]:
         raise busy
     # The slot comes first: while a run is going, the totals include its full possible cost.
-    refuse_if(SLOT, 1, busy, bool)
-    refuse_if(everyone, 60, all_used, lambda used: (used or 0) >= DAY_SECONDS)
-    refuse_if(visitor, 60, share_used, lambda used: (used or 0) >= VISITOR_SECONDS)
+    refuse_if(SLOT, 1, busy, _get(SLOT))
+    refuse_if(everyone, 60, all_used, (_get(everyone) or 0) >= DAY_SECONDS)
+    refuse_if(visitor, 60, share_used, (_get(visitor) or 0) >= VISITOR_SECONDS)
 
     # One run at a time. If several arrive together, the last to sign keeps the slot and the rest wait.
     token = secrets.token_hex(8)
@@ -117,15 +133,18 @@ def allowance(address, worst):
             local.pop(SLOT, None)
         raise busy
 
+    # Only the slot's owner changes the totals, so they are read once and then written twice.
+    before = {key: _spent(key) for key in (everyone, visitor)}
+
     def charge(seconds):
-        for key in (everyone, visitor):
-            _set(key, max(0, round((_get(key) or 0) + seconds, 2)), left)
+        for key, used in before.items():
+            _set(key, round(used + seconds, 2), left)
 
     charge(worst)  # paid up front, so a run that is cut off still counts
     started = time.process_time()
     try:
-        yield _shared_get(SLOT) == token  # True when all copies are counting together
+        yield _shared_get(SLOT, sure=True) == token  # True when all copies are counting together
     finally:
-        charge(max(MIN_SECONDS, time.process_time() - started) - worst)
+        charge(max(MIN_SECONDS, time.process_time() - started))
         if _get(SLOT) == token:
             _delete(SLOT)
