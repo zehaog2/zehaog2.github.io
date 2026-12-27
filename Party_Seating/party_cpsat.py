@@ -38,6 +38,8 @@ DEFAULTS = {
 }
 
 MAX_N = 300
+MAX_CELLS = 30_000  # guests x tables: how big a model gets before the solver's own time limit starts
+MAX_WEIGHT = 1_000_000
 
 
 def solver_max_seconds():
@@ -47,6 +49,36 @@ def solver_max_seconds():
     except ValueError:
         val = 60.0
     return max(1.0, min(val, 300.0))
+
+
+def workers():
+    return min(8, os.cpu_count() or 1)
+
+
+def check(params):
+    """The settings as whole numbers, or ValueError saying what is wrong."""
+    if not isinstance(params, dict):
+        raise ValueError("Settings must be a JSON object")
+    p = {**DEFAULTS, **params}
+    n, n_tables, cap, *weights = (int(p[k]) for k in ("N", "N_TABLES", "CAP", "W_FOOD", "W_CONF", "W_VIP"))
+    if n < 1 or n_tables < 1 or cap < 2:
+        raise ValueError("N and N_TABLES must be ≥ 1; CAP must be ≥ 2")
+    if n > MAX_N:
+        raise ValueError(f"N must be ≤ {MAX_N}")
+    if n * n_tables > MAX_CELLS:
+        raise ValueError(f"Too many tables for {n} guests: at most {MAX_CELLS // n}")
+    if cap > 1000:
+        raise ValueError("CAP must be ≤ 1000")
+    if any(not 0 <= w <= MAX_WEIGHT for w in weights):
+        raise ValueError(f"Priorities must be between 0 and {MAX_WEIGHT:,}")
+    if n_tables * cap <= n:
+        raise ValueError(
+            f"Total seat capacity ({n_tables} × {cap} = {n_tables * cap}) "
+            f"must exceed the number of guests ({n})"
+        )
+    if p.get("seed") not in (None, ""):
+        int(p["seed"])
+    return n, n_tables, cap, *weights
 
 
 def sample_conflict_pairs(node_ids, k):
@@ -72,26 +104,9 @@ def solve(params=None, *, seed=None, write_js=True, verbose=True):
         s = raw.pop("seed")
         if s is not None and s != "":
             seed = int(s)
-    p = {**DEFAULTS, **raw}
-    n = int(p["N"])
-    n_tables = int(p["N_TABLES"])
-    cap = int(p["CAP"])
-    w_food = int(p["W_FOOD"])
-    w_conf = int(p["W_CONF"])
-    w_vip = int(p["W_VIP"])
+    n, n_tables, cap, w_food, w_conf, w_vip = check(raw)
     min_table = cap // 2
     min_individuals = round(n * 0.15)
-
-    if n < 1 or n_tables < 1 or cap < 2:
-        raise ValueError("N and N_TABLES must be ≥ 1; CAP must be ≥ 2")
-    if n > MAX_N:
-        raise ValueError(f"N must be ≤ {MAX_N}")
-    total_capacity = n_tables * cap
-    if total_capacity <= n:
-        raise ValueError(
-            f"Total seat capacity ({n_tables} × {cap} = {total_capacity}) "
-            f"must exceed the number of guests ({n})"
-        )
 
     seed = secrets.randbits(32) if seed is None else int(seed)
     random.seed(seed)
@@ -212,11 +227,18 @@ def solve(params=None, *, seed=None, write_js=True, verbose=True):
 
     solver = cp_model.CpSolver()
     max_sec = solver_max_seconds()
-    solver.parameters.num_search_workers = min(8, os.cpu_count() or 1)
+    solver.parameters.num_search_workers = workers()
     solver.parameters.max_time_in_seconds = max_sec
     t0 = time.perf_counter()
     status = solver.Solve(model)
     solve_time = time.perf_counter() - t0
+    if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        raise ValueError(
+            f"No seating plan fits. Groups stay together and each table in use needs {min_table} or more guests. "
+            "Try a different number of seats per table."
+            if status == cp_model.INFEASIBLE
+            else f"No seating plan found in {max_sec:.0f} seconds. Try fewer guests or more seats per table."
+        )
 
     if verbose:
         print(

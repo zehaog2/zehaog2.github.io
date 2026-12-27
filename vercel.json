@@ -20,6 +20,7 @@
     }
   ],
   "env": {
-    "SOLVER_MAX_SECONDS": "10"
+    "SOLVER_MAX_SECONDS": "10",
+    "SOLVER_DAILY_SECONDS": "400"
   }
 }

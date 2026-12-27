@@ -154,6 +154,7 @@ let API_BASE = location.protocol === 'file:' ? 'http://127.0.0.1:8765' : '';
 let SERVER_URL = `${API_BASE}/party_seating.html`;
 let lastTables = null;
 let solveTimer = null;
+let solveLabel = 'Running optimizer';
 
 function setFields(params) {
   for (const [k, el] of Object.entries(fields)) {
@@ -544,10 +545,11 @@ function render(D) {
 
 function startSolveTimer() {
   const t0 = Date.now();
-  statusEl.textContent = 'Running optimizer… 0s';
+  solveLabel = 'Running optimizer';
+  statusEl.textContent = `${solveLabel}… 0s`;
   solveTimer = setInterval(() => {
     const secs = Math.floor((Date.now() - t0) / 1000);
-    statusEl.textContent = `Running optimizer… ${secs}s`;
+    statusEl.textContent = `${solveLabel}… ${secs}s`;
   }, 1000);
 }
 
@@ -572,12 +574,19 @@ async function runOptimizer() {
   startSolveTimer();
 
   try {
-    const res = await fetch(`${API_BASE}/api/run`, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(params),
-    });
-    const data = await res.json();
+    let res, data;
+    for (let tries = 0; ; tries++) {
+      res = await fetch(`${API_BASE}/api/run`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(params),
+      });
+      data = await res.json();
+      if (!data.busy || tries === 6) break;
+      // the solver takes one run at a time, so wait a little and ask again
+      solveLabel = 'Waiting for another run to finish';
+      await new Promise((done) => setTimeout(done, 3000 + Math.random() * 2000));
+    }
     if (!res.ok) throw new Error(data.error || res.statusText);
     if (data.params) setFields(data.params);
     if (data.seed != null) seedField.value = data.seed;
