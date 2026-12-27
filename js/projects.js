@@ -3,6 +3,7 @@
   let lastFocusedElement = null;
   let lastOpenIndex = null;
   let projectOrder = [];
+  let openRequest = 0;
 
   function currentLang() {
     if (typeof window !== 'undefined' && typeof window.__lang === 'string') return window.__lang;
@@ -358,6 +359,7 @@
   async function openModal(index) {
     const p = projectsList[index];
     if (!p) return;
+    const request = ++openRequest;
 
     const overlay = document.getElementById('modal-overlay');
     const labelText = p.label != null && String(p.label).trim() ? String(p.label).trim() : '';
@@ -372,7 +374,7 @@
       ? ''
       : `
         ${labelText ? `<div class="modal-label">${escapeHtml(labelText)}</div>` : ''}
-        <div class="modal-title">${escapeHtml(p.title)}</div>
+        <h2 class="modal-title">${escapeHtml(p.title)}</h2>
         ${p.period ? `<div class="modal-period">${escapeHtml(p.period)}</div>` : ''}
         ${statusTagText ? `<span class="modal-status-tag modal-status-tag--corner">${escapeHtml(statusTagText)}</span>` : ''}
       `;
@@ -380,6 +382,7 @@
     const closeLabel = escapeHtml(tr('modal.close', 'Close project details'));
 
     const popupBodyHtml = !isPublished ? unpublishedPopupBody() : await loadPopupBodyHtml(p);
+    if (request !== openRequest) return; // closed, or another project opened, while this one loaded
 
     const modalRoot = document.getElementById('modal-content');
     modalRoot.innerHTML = `
@@ -421,7 +424,45 @@
     }
   }
 
+  /* Each pop-up has its own address, such as /#coffee, so it can be shared and the Back button closes it. */
+  function setAddress(method, state, hash) {
+    try {
+      history[method](state, '', location.pathname + location.search + hash);
+    } catch {
+      // Embedded previews can block this; pop-ups still open and close.
+    }
+  }
+
+  function indexFromAddress() {
+    const id = location.hash.slice(1);
+    return id ? projectsList.findIndex((p) => p.id === id && !projectCardLink(p)) : -1;
+  }
+
+  function openProject(index) {
+    const p = projectsList[index];
+    if (!p) return;
+    if (location.hash !== '#' + p.id) setAddress('pushState', { project: p.id }, '#' + p.id);
+    openModal(index);
+  }
+
+  function showAddress() {
+    const index = indexFromAddress();
+    if (index < 0) hideModal();
+    else if (index !== lastOpenIndex) openModal(index);
+  }
+
   function closeModal() {
+    if (lastOpenIndex == null) return;
+    const index = indexFromAddress();
+    hideModal();
+    if (index < 0) return;
+    if (history.state && history.state.project) history.back();
+    else setAddress('replaceState', null, '');
+  }
+
+  function hideModal() {
+    openRequest++;
+    if (lastOpenIndex == null) return;
     const overlay = document.getElementById('modal-overlay');
     overlay.classList.remove('active');
     document.body.style.overflow = '';
@@ -467,7 +508,7 @@
     grid.addEventListener('click', function onGridClick(e) {
       const card = e.target.closest('.card');
       if (!card || card.tagName === 'A') return;
-      openModal(Number(card.dataset.index));
+      openProject(Number(card.dataset.index));
     });
 
     grid.addEventListener('keydown', function onGridKey(e) {
@@ -475,7 +516,7 @@
       const card = e.target.closest('.card');
       if (!card || card.tagName === 'A') return;
       e.preventDefault();
-      openModal(Number(card.dataset.index));
+      openProject(Number(card.dataset.index));
     });
   }
 
@@ -562,5 +603,6 @@
     if (e.key === 'Escape') closeModal();
   });
 
-  initProjects();
+  window.addEventListener('popstate', showAddress);
+  initProjects().then(showAddress);
 })();

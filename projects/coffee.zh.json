@@ -1,26 +1,20 @@
 {
   "id": "coffee",
   "cardTitle": "什么样的咖啡更好喝？",
-  "cardDesc": "基于 CoffeeReview 上 8,387 条评论的文本挖掘与情感分析：词频与二元词、LDA（k=3/5/7）、TF–IDF 与评分的关系，以及 Bing / AFINN / NRC 情感——甜感、巧克力与水果构成贯穿始终的“品质用语”。",
-  "cardFooterTag": "R",
+  "cardFooterTag": "R · 文本挖掘",
   "label": "",
   "title": "什么样的咖啡更好喝？",
   "period": "",
-  "overview": "对 8,387 条咖啡评论做文本挖掘与情感分析，聚焦哪些特征会显著提升专业评审的打分；数据来自 CoffeeReview.com（1997–2025）的 Blind Assessment、Notes、Who Should Drink It 与 Bottom Line 四类文字栏目。",
-  "metrics": [
-    { "value": "8,387", "label": "咖啡评论文本" },
-    { "value": "4", "label": "每条测评的评论栏目数" },
-    { "value": "3", "label": "情感词典（Bing、AFINN、NRC）" }
-  ],
+  "overview": "评审给多汁、层次丰富、带花香的咖啡打分更高；带木质味、焦烤味或被形容为“简单”的咖啡，得分更低。“巧克力”是他们最常用的词之一，却和分数高低没有关系。",
   "details": [
-    "各类目 Top 词与二元词（分面柱状图）：甜感、巧克力与水果在四个栏目中均为最突出词簇之一",
-    "LDA（k=3/5/7）：甜感、巧克力与水果在各主题数与各栏目中持续为最高 beta 词",
-    "平均 TF–IDF 与评分在四类文字中均为负相关；三种词典的净情感与评分正相关，并在 2008–2009 与 2020–2021 出现明显下探"
+    "“甜”出现在 67% 的盲评里，“巧克力”出现在 49%。这么常见的词，很难说明哪款咖啡更出色。",
+    "年度平均评分。2008 年之后和 2020 年，评测用词不如以前积极，但评分基本稳定。"
   ],
-  "tags": ["R"],
-  "images": 4,
+  "tags": [
+    "R"
+  ],
   "github": "",
   "published": true,
-  "backgroundImage": "coffee.png",
+  "backgroundImage": "coffee-card.jpg",
   "popupFile": "coffee.html"
 }
