@@ -393,6 +393,7 @@
     `;
     modalRoot.classList.toggle('modal--unpublished', !isPublished);
     lastOpenIndex = index;
+    if (window.countVisit) countVisit('/project/' + p.id, p.id);
 
     if (isPublished && p.id === 'boston-uhi') {
       initBostonUhiInteractive();
