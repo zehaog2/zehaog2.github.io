@@ -1,125 +1,140 @@
-<div class="project-popup-content boston-uhi-popup">
-  <div class="uhi-popup-title">波士顿城市热岛</div>
-
-  <div class="modal-section">
-    <div class="modal-section-label">概览</div>
-    <p class="modal-overview">
-      本项目以交互方式呈现<strong>波士顿城市热岛(UHI)</strong>：将<strong>植被(NDVI)</strong>或<strong>土地覆盖</strong>与<strong>卫星地表温度(LST)</strong>或<strong>热/凉温度区划分</strong>对应起来。可用<strong>图层 3</strong>或<strong>图层 2</strong>作为底图，并与<strong>图层 1</strong>或<strong>图层 4</strong>叠加以对比解读。在城区大部分区域，<strong>植被越少往往对应温度越高</strong>。（UHI：建成区相对自然地表更热；LST：卫星所“看到”的地表温度。）
-    </p>
+<div class="project-popup-content uhi-popup">
+  <div class="uhi-col">
+    <p class="uhi-lead">2024 年 7 月 19 日上午，大波士顿地区建筑最密集的地方，地表温度比森林高出 12°C 以上。</p>
+    <p>这组地图显示的是屋顶、路面和树冠的温度，由 Landsat 8 卫星测得。当时的气温低得多：洛根机场约为 24°C。</p>
   </div>
 
-  <div class="uhi-main">
-    <div class="uhi-map-shell">
-      <div id="boston-uhi-map" class="uhi-map"></div>
-    </div>
-
-    <div class="uhi-side">
-      <div class="uhi-controls" id="boston-uhi-controls">
-        <label class="uhi-toggle"><input type="checkbox" data-layer="uhi-lst" checked> 图层 1:地表温度 (LST)</label>
-        <label class="uhi-toggle"><input type="checkbox" data-layer="uhi-land-cover"> 图层 2:土地覆盖分类</label>
-        <label class="uhi-toggle"><input type="checkbox" data-layer="uhi-ndvi" checked> 图层 3:NDVI 植被指数</label>
-        <label class="uhi-toggle"><input type="checkbox" data-layer="uhi-zone"> 图层 4:温度区划分类</label>
-        <label class="uhi-toggle"><input type="checkbox" data-layer="uhi-tract"> 图层 5:按 tract 平均的 LST</label>
-      </div>
-      <div class="uhi-opacity-panel" id="boston-uhi-opacity">
-        <div class="uhi-opacity-title">图层透明度</div>
-        <div class="uhi-opacity-row" data-layer-id="uhi-lst">
-          <label for="opacity-uhi-lst">图层 1</label>
-          <input id="opacity-uhi-lst" type="range" min="20" max="100" value="100" step="1" data-opacity-layer="uhi-lst">
-        </div>
-        <div class="uhi-opacity-row" data-layer-id="uhi-land-cover">
-          <label for="opacity-uhi-land-cover">图层 2</label>
-          <input id="opacity-uhi-land-cover" type="range" min="20" max="100" value="75" step="1" data-opacity-layer="uhi-land-cover">
-        </div>
-        <div class="uhi-opacity-row" data-layer-id="uhi-ndvi">
-          <label for="opacity-uhi-ndvi">图层 3</label>
-          <input id="opacity-uhi-ndvi" type="range" min="20" max="100" value="45" step="1" data-opacity-layer="uhi-ndvi">
-        </div>
-        <div class="uhi-opacity-row" data-layer-id="uhi-zone">
-          <label for="opacity-uhi-zone">图层 4</label>
-          <input id="opacity-uhi-zone" type="range" min="20" max="100" value="90" step="1" data-opacity-layer="uhi-zone">
-        </div>
-        <div class="uhi-opacity-row" data-layer-id="uhi-tract">
-          <label for="opacity-uhi-tract">图层 5</label>
-          <input id="opacity-uhi-tract" type="range" min="20" max="100" value="90" step="1" data-opacity-layer="uhi-tract">
+  <div class="uhi-viewer" id="boston-uhi" data-zoom-in="放大到波士顿" data-zoom-out="显示整张地图">
+      <fieldset class="uhi-tabs">
+        <legend class="uhi-sr">选择地图</legend>
+        <label><input type="radio" name="uhi-map" value="surface-temperature" checked><span>地表温度</span></label>
+        <label><input type="radio" name="uhi-map" value="land-cover"><span>土地覆盖</span></label>
+        <label><input type="radio" name="uhi-map" value="vegetation"><span>植被</span></label>
+        <label><input type="radio" name="uhi-map" value="temperature-zones"><span>温度分区</span></label>
+        <label><input type="radio" name="uhi-map" value="census-tracts"><span>普查区平均</span></label>
+      </fieldset>
+      <div class="uhi-stage">
+        <div class="uhi-map" id="boston-uhi-map"></div>
+        <div class="uhi-swipe" hidden>
+          <span class="uhi-side-name uhi-side-name--left"></span>
+          <span class="uhi-side-name uhi-side-name--right"></span>
+          <input type="range" min="3" max="97" value="50" step="0.5" aria-label="移动两张地图之间的分界线">
         </div>
       </div>
-      <div id="boston-uhi-context">
-        <div class="uhi-context-card active" data-layer-id="uhi-lst">
-          <div class="uhi-context-title">图层 1:地表温度 (LST)</div>
-          <p class="modal-overview">展示 2024 年 7 月 19 日 Landsat 影像分级后的地表温度。最热区域集中在密集的市中心,确立了 UHI 的基线格局。</p>
+      <div class="uhi-panel">
+        <div class="uhi-tools">
+          <label for="uhi-compare">对比</label>
+          <select id="uhi-compare">
+            <option value="">不对比</option>
+            <option value="surface-temperature">地表温度</option>
+            <option value="land-cover">土地覆盖</option>
+            <option value="vegetation">植被</option>
+            <option value="temperature-zones">温度分区</option>
+            <option value="census-tracts">普查区平均</option>
+          </select>
+          <button type="button" id="uhi-zoom">放大到波士顿</button>
         </div>
-        <div class="uhi-context-card" data-layer-id="uhi-land-cover">
-          <div class="uhi-context-title">图层 2:土地覆盖分类</div>
-          <p class="modal-overview">展示 NLCD 各类下垫面,建成区以暖色调表示,植被与水体以冷色调表示,可支持"土地覆盖构成解释热分布"的解读。</p>
-        </div>
-        <div class="uhi-context-card active" data-layer-id="uhi-ndvi">
-          <div class="uhi-context-title">图层 3:NDVI 植被指数</div>
-          <p class="modal-overview">NDVI 取值从接近 0(不透水面)到接近 1(密集植被)。与 LST 对比可见明显的"植被—温度"反向关系。</p>
-        </div>
-        <div class="uhi-context-card" data-layer-id="uhi-zone">
-          <div class="uhi-context-title">图层 4:温度区划分类</div>
-          <p class="modal-overview">将 LST 分为凉爽 (18-28°C)、中等 (28-34°C) 与高温 (34-41°C) 三个区,用于识别需优先干预的区域。</p>
-        </div>
-        <div class="uhi-context-card" data-layer-id="uhi-tract">
-          <div class="uhi-context-title">图层 5:按 tract 平均的 LST</div>
-          <p class="modal-overview">将温度按人口普查 tract 聚合用于政策叙事;Roxbury、Dorchester 与 East Boston 的偏热 tract 提示了公平性关切。</p>
-        </div>
+        <section class="uhi-card" data-map="surface-temperature" data-alt="大波士顿地区地表温度图。最热的地方在波士顿市中心及周边，海港和森林最凉。">
+          <h3>地表温度</h3>
+          <p>市中心一带最热，海港、Blue Hills 和 Middlesex Fells 林区凉爽得多。</p>
+          <div class="uhi-ramp uhi-ramp--heat"></div><div class="uhi-ticks"><span>15°C</span><span>25</span><span>35</span><span>45+</span></div><ul class="uhi-swatches"><li><i style="background:#bdbdbd"></i>云</li></ul>
+        </section>
+        <section class="uhi-card" data-map="land-cover" data-alt="大波士顿地区土地覆盖图。海港周围建筑密集，南面和西面森林较多。" hidden>
+          <h3>土地覆盖</h3>
+          <p>2021 年的地表覆盖情况。灰色越深，建筑和路面越多。</p>
+          <ul class="uhi-swatches"><li><i style="background:#35302f"></i>高强度建成区</li><li><i style="background:#827c7a"></i>中强度建成区</li><li><i style="background:#bdb8b5"></i>低强度建成区</li><li><i style="background:#e4e1de"></i>开阔建成区</li><li><i style="background:#2f7d5b"></i>森林</li><li><i style="background:#8fc7ad"></i>湿地</li><li><i style="background:#e6d58f"></i>草地、农田、裸地</li><li><i style="background:#a9cbe3"></i>水域</li></ul>
+        </section>
+        <section class="uhi-card" data-map="vegetation" data-alt="大波士顿地区植被图。波士顿市中心植被最少，郊区和森林最多。" hidden>
+          <h3>植被</h3>
+          <p>当天上午各处的植被多少。分布几乎与温度图相反。</p>
+          <div class="uhi-ramp uhi-ramp--green"></div><div class="uhi-ticks"><span>稀少</span><span>茂密</span></div><ul class="uhi-swatches"><li><i style="background:#cfdde8"></i>水域</li><li><i style="background:#bdbdbd"></i>云</li></ul>
+        </section>
+        <section class="uhi-card" data-map="temperature-zones" data-alt="大波士顿地区温度分区图。极高温区集中在波士顿市中心及周边。" hidden>
+          <h3>温度分区</h3>
+          <p>把温度图分成四档。全部陆地中有 29% 属于高温或极高温；在建筑最密集的地方，这一比例是 91%。</p>
+          <ul class="uhi-swatches"><li><i style="background:#fff1c4"></i>凉爽：低于 28°C</li><li><i style="background:#f9b45c"></i>中等：28–34°C</li><li><i style="background:#d9482d"></i>高温：34–41°C</li><li><i style="background:#560d35"></i>极高温：41°C 及以上</li><li><i style="background:#bdbdbd"></i>云</li></ul>
+        </section>
+        <section class="uhi-card" data-map="census-tracts" data-alt="大波士顿地区各普查区平均地表温度图。最热的普查区在波士顿市中心及周边。" hidden>
+          <h3>普查区平均</h3>
+          <p>每个人口普查区的平均温度。普查区是美国人口普查局使用的统计单元，大小接近一个街区。</p>
+          <div class="uhi-ramp uhi-ramp--heat"></div><div class="uhi-ticks"><span>15°C</span><span>25</span><span>35</span><span>45+</span></div><ul class="uhi-swatches"><li><i style="background:#cfdde8"></i>水域</li><li><i style="background:#bdbdbd"></i>无数据</li></ul>
+        </section>
       </div>
-    </div>
   </div>
 
-  <div class="modal-section">
-    <div class="modal-section-label">关键方法</div>
-    <div class="uhi-methods-split">
-      <ul class="detail-list uhi-methods-list">
-        <li>Landsat 热红外波段转摄氏度:(B10 × 0.00341802) + 149.0 - 273.15</li>
-        <li>分区统计(Zonal Statistics)按 NLCD 类别计算 LST 均值</li>
-        <li>NDVI 计算:(B5 - B4) / (B5 + B4)</li>
-        <li>将 LST 重分类为凉爽 (18-28°C)、中等 (28-34°C) 与高温 (34-41°C) 三档</li>
-        <li>分区统计按人口普查 tract 计算 LST 均值</li>
-        <li>统一坐标系到 NAD 1983 UTM Zone 19N</li>
-      </ul>
-      <aside class="uhi-lc-stats" aria-label="按 NLCD 类别统计的 LST 均值">
-        <div class="uhi-lc-stats-title">NLCD 类别 LST 均值</div>
-        <p class="uhi-lc-stats-ref">来自 2024 年 7 月 19 日影像的分区均值;土地覆盖格局参见 <strong>图层 2:土地覆盖分类</strong>。</p>
-        <table class="uhi-lc-table">
-          <thead>
-            <tr>
-              <th scope="col">土地覆盖类别</th>
-              <th scope="col">LST 均值 (°C)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>开放水体</td>
-              <td>18.4</td>
-            </tr>
-            <tr>
-              <td>森林(参考类别)</td>
-              <td>26.4</td>
-            </tr>
-            <tr>
-              <td>高强度建成区</td>
-              <td>40.4</td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="uhi-lc-gap">建成区与森林温度差约 14°C</p>
-      </aside>
-    </div>
-  </div>
+  <div class="uhi-col">
+    <section>
+      <h3>植被越少，地表越热</h3>
+      <p>植被稀少的地方平均约 40°C，植被最茂密的地方平均不到 28°C。</p>
+      <figure>
+        <svg viewBox="0 0 640 286" role="img" aria-label="折线图。植被稀少处平均地表温度约 40°C，植被最茂密处降到约 27°C。">
+          <line x1="66" x2="622" y1="218.0" y2="218.0" class="uhi-grid"/><text x="57" y="222.0" text-anchor="end">20°C</text>
+          <line x1="66" x2="622" y1="150.0" y2="150.0" class="uhi-grid"/><text x="57" y="154.0" text-anchor="end">30°C</text>
+          <line x1="66" x2="622" y1="82.0" y2="82.0" class="uhi-grid"/><text x="57" y="86.0" text-anchor="end">40°C</text>
+          <line x1="66" x2="622" y1="14.0" y2="14.0" class="uhi-grid"/><text x="57" y="18.0" text-anchor="end">50°C</text>
+          <polygon class="uhi-band" points="80.6,52.0 109.9,47.9 139.2,46.4 168.4,49.5 197.7,53.5 226.9,56.8 256.2,60.1 285.5,63.4 314.7,66.9 344.0,72.1 373.3,76.8 402.5,83.2 431.8,90.6 461.1,98.5 490.3,107.0 519.6,115.6 548.8,125.5 578.1,145.0 607.4,145.5 607.4,184.7 578.1,183.5 548.8,172.5 519.6,166.0 490.3,160.2 461.1,154.5 431.8,148.8 402.5,143.2 373.3,138.6 344.0,134.1 314.7,130.8 285.5,126.3 256.2,123.5 226.9,121.6 197.7,118.9 168.4,115.5 139.2,116.0 109.9,117.0 80.6,149.0"/>
+          <polyline class="uhi-line" points="80.6,88.8 109.9,79.5 139.2,77.8 168.4,79.5 197.7,82.5 226.9,85.1 256.2,88.1 285.5,91.5 314.7,96.1 344.0,101.7 373.3,107.6 402.5,114.0 431.8,120.6 461.1,127.5 490.3,134.6 519.6,142.2 548.8,151.0 578.1,166.7 607.4,167.9"/>
+          <text x="66" y="256">植被较少</text><text x="622" y="256" text-anchor="end">植被较多</text>
+        </svg>
+        <figcaption>不同植被水平下的平均地表温度（相关系数 −0.77）。色带涵盖中间 80% 的陆地。水域未计入：水面几乎没有植被，却最凉。</figcaption>
+      </figure>
+    </section>
 
-  <div class="uhi-bottom-split">
-    <div class="modal-section">
-      <div class="modal-section-label">亮点</div>
-      <ul class="detail-list">
-        <li>基于 ArcGIS Pro 的栅格与矢量端到端工作流,从数据接入到专题输出</li>
-        <li>整合遥感、土地覆盖与 tract 级社会经济数据集</li>
-        <li>双重汇总策略:类别级与 tract 级的热聚合</li>
-        <li>以政策为导向,通过空间显式的热区解读支撑决策</li>
-      </ul>
-    </div>
-  </div>
+    <section>
+      <h3>建筑越密集，地表越热</h3>
+      <p>全部建成区平均 34.3°C，比森林高约 7°C。</p>
+      <figure>
+        <ul class="uhi-bars" aria-label="各类土地与森林相比的平均地表温度差（°C）">
+          <li><span>高强度建成区</span><span class="uhi-track"><span class="uhi-bar" style="left:var(--zero);width:calc(1.000 * (100% - var(--zero) - 46px))"></span><span class="uhi-val" style="left:calc(var(--zero) + 1.000 * (100% - var(--zero) - 46px) + 7px)">+12.4</span></span></li>
+          <li><span>中强度建成区</span><span class="uhi-track"><span class="uhi-bar" style="left:var(--zero);width:calc(0.615 * (100% - var(--zero) - 46px))"></span><span class="uhi-val" style="left:calc(var(--zero) + 0.615 * (100% - var(--zero) - 46px) + 7px)">+7.6</span></span></li>
+          <li><span>低强度建成区</span><span class="uhi-track"><span class="uhi-bar" style="left:var(--zero);width:calc(0.379 * (100% - var(--zero) - 46px))"></span><span class="uhi-val" style="left:calc(var(--zero) + 0.379 * (100% - var(--zero) - 46px) + 7px)">+4.7</span></span></li>
+          <li><span>开阔建成区</span><span class="uhi-track"><span class="uhi-bar" style="left:var(--zero);width:calc(0.231 * (100% - var(--zero) - 46px))"></span><span class="uhi-val" style="left:calc(var(--zero) + 0.231 * (100% - var(--zero) - 46px) + 7px)">+2.9</span></span></li>
+          <li><span>森林</span><span class="uhi-track"><span class="uhi-val" style="left:calc(var(--zero) + 7px)">0</span></span></li>
+          <li class="uhi-below"><span>水域</span><span class="uhi-track"><span class="uhi-bar uhi-cool" style="right:calc(100% - var(--zero));width:calc(0.705 * (100% - var(--zero) - 46px))"></span><span class="uhi-val" style="right:calc(100% - var(--zero) + 0.705 * (100% - var(--zero) - 46px) + 7px)">−8.7</span></span></li>
+        </ul>
+        <figcaption>与森林的温差（°C）。森林平均 27.1°C。“开阔建成区”以草坪和公园为主。</figcaption>
+      </figure>
+    </section>
 
+    <section>
+      <h3>收入较低的地方更热，但在波士顿市内差距较小</h3>
+      <p>在整个地图范围内，收入最低的四分之一普查区，平均比收入最高的四分之一高约 6°C；只看波士顿市内，差距约为 1°C。</p>
+      <figure>
+        <svg viewBox="0 0 640 286" role="img" aria-label="折线图。整个地图范围内，平均温度从收入最低组的 39.6°C 降到收入最高组的 33.8°C；波士顿市内从 40.6°C 降到 39.4°C。">
+          <line x1="66" x2="622" y1="218.0" y2="218.0" class="uhi-grid"/><text x="57" y="222.0" text-anchor="end">32°C</text>
+          <line x1="66" x2="622" y1="142.8" y2="142.8" class="uhi-grid"/><text x="57" y="146.8" text-anchor="end">36°C</text>
+          <line x1="66" x2="622" y1="67.6" y2="67.6" class="uhi-grid"/><text x="57" y="71.6" text-anchor="end">40°C</text>
+          <polyline class="uhi-line uhi-region" points="104,76.1 252,121.6 400,142.8 548,184.0"/>
+          <circle class="uhi-region" cx="104" cy="76.1" r="5"/>
+          <circle class="uhi-region" cx="252" cy="121.6" r="5"/>
+          <circle class="uhi-region" cx="400" cy="142.8" r="5"/>
+          <circle class="uhi-region" cx="548" cy="184.0" r="5"/>
+          <polyline class="uhi-line uhi-city" points="104,55.6 252,66.3 400,77.2 548,78.1"/>
+          <circle class="uhi-city" cx="104" cy="55.6" r="5"/>
+          <circle class="uhi-city" cx="252" cy="66.3" r="5"/>
+          <circle class="uhi-city" cx="400" cy="77.2" r="5"/>
+          <circle class="uhi-city" cx="548" cy="78.1" r="5"/>
+          <text class="uhi-key uhi-city" x="548" y="64.1" text-anchor="end">仅波士顿</text><text class="uhi-key uhi-region" x="400" y="180.8" text-anchor="end">整个地图范围</text>
+          <text x="66" y="256">收入最低</text><text x="622" y="256" text-anchor="end">收入最高</text>
+        </svg>
+        <figcaption>按家庭收入中位数（2020–2024 年）把普查区平均分成四组，各组的平均地表温度。</figcaption>
+      </figure>
+      <p>波士顿最热的街区是 Allston、South Boston 和 North End，平均 41–42°C。West Roxbury 平均 35°C，是除港湾岛屿外最凉的街区。</p>
+    </section>
+
+    <footer class="uhi-foot">
+      <p>这里只有一个大致晴朗的上午，不能代表午后高温、夜间热量或整个夏天的情况。</p>
+      <details>
+        <summary>地图是怎么做的</summary>
+        <ul>
+          <li>地表温度（°C）：Landsat 第 10 波段 × 0.00341802 + 149 − 273.15，拍摄于上午 11:26。</li>
+          <li>植被用 NDVI 表示：（第 5 波段 − 第 4 波段）/（第 5 波段 + 第 4 波段）。</li>
+          <li>所有平均值都不含云和云影。</li>
+          <li>五张地图使用同一网格：UTM 19N 分带，每格 30 米。</li>
+          <li>最初用 ArcGIS Pro 制作，2026 年 12 月用 Python 重做。</li>
+        </ul>
+      </details>
+      <p>数据：<a href="https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2" target="_blank" rel="noopener noreferrer">USGS Landsat 8</a>、<a href="https://www.mrlc.gov/data/type/land-cover" target="_blank" rel="noopener noreferrer">NLCD 2021</a>、<a href="https://censusreporter.org/tables/B19013/" target="_blank" rel="noopener noreferrer">美国人口普查局</a>、<a href="https://data.boston.gov/dataset/5997399b-c665-4600-848f-a2a32834f009" target="_blank" rel="noopener noreferrer">波士顿市政府</a>。</p>
+    </footer>
+  </div>
 </div>

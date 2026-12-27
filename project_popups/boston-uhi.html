@@ -1,125 +1,140 @@
-<div class="project-popup-content boston-uhi-popup">
-  <div class="uhi-popup-title">Boston Urban Heat Island</div>
-
-  <div class="modal-section">
-    <div class="modal-section-label">Overview</div>
-    <p class="modal-overview">
-      This project visualizes Boston’s urban heat island: it relates <strong>vegetation (NDVI)</strong> or <strong>land cover</strong> to <strong>satellite land surface temperature (LST)</strong> or <strong>classified hot/cool zones</strong>. Use <strong>Map 3</strong> or <strong>Map 2</strong> as your base picture, together with <strong>Map 1</strong> or <strong>Map 4</strong>. <strong>Lower vegetation lines up with higher temperatures</strong> in most parts of the city. (UHI = warmer built surfaces vs. natural land; LST = the temperature the satellite “sees” at the surface.)
-    </p>
+<div class="project-popup-content uhi-popup">
+  <div class="uhi-col">
+    <p class="uhi-lead">On the morning of July 19, 2024, Greater Boston’s most built-up land was more than 12°C (22°F) hotter than its forests.</p>
+    <p>These maps show the heat of roofs, roads and treetops, measured by the Landsat 8 satellite. The air was much cooler: about 24°C (75°F) at Logan Airport.</p>
   </div>
 
-  <div class="uhi-main">
-    <div class="uhi-map-shell">
-      <div id="boston-uhi-map" class="uhi-map"></div>
-    </div>
-
-    <div class="uhi-side">
-      <div class="uhi-controls" id="boston-uhi-controls">
-        <label class="uhi-toggle"><input type="checkbox" data-layer="uhi-lst" checked> Map 1: Land Surface Temperature</label>
-        <label class="uhi-toggle"><input type="checkbox" data-layer="uhi-land-cover"> Map 2: Land Cover Classification</label>
-        <label class="uhi-toggle"><input type="checkbox" data-layer="uhi-ndvi" checked> Map 3: NDVI Vegetation Index</label>
-        <label class="uhi-toggle"><input type="checkbox" data-layer="uhi-zone"> Map 4: Temperature Zone Classification</label>
-        <label class="uhi-toggle"><input type="checkbox" data-layer="uhi-tract"> Map 5: Mean LST by Census Tract</label>
-      </div>
-      <div class="uhi-opacity-panel" id="boston-uhi-opacity">
-        <div class="uhi-opacity-title">Layer Transparency</div>
-        <div class="uhi-opacity-row" data-layer-id="uhi-lst">
-          <label for="opacity-uhi-lst">Map 1</label>
-          <input id="opacity-uhi-lst" type="range" min="20" max="100" value="100" step="1" data-opacity-layer="uhi-lst">
-        </div>
-        <div class="uhi-opacity-row" data-layer-id="uhi-land-cover">
-          <label for="opacity-uhi-land-cover">Map 2</label>
-          <input id="opacity-uhi-land-cover" type="range" min="20" max="100" value="75" step="1" data-opacity-layer="uhi-land-cover">
-        </div>
-        <div class="uhi-opacity-row" data-layer-id="uhi-ndvi">
-          <label for="opacity-uhi-ndvi">Map 3</label>
-          <input id="opacity-uhi-ndvi" type="range" min="20" max="100" value="45" step="1" data-opacity-layer="uhi-ndvi">
-        </div>
-        <div class="uhi-opacity-row" data-layer-id="uhi-zone">
-          <label for="opacity-uhi-zone">Map 4</label>
-          <input id="opacity-uhi-zone" type="range" min="20" max="100" value="90" step="1" data-opacity-layer="uhi-zone">
-        </div>
-        <div class="uhi-opacity-row" data-layer-id="uhi-tract">
-          <label for="opacity-uhi-tract">Map 5</label>
-          <input id="opacity-uhi-tract" type="range" min="20" max="100" value="90" step="1" data-opacity-layer="uhi-tract">
+  <div class="uhi-viewer" id="boston-uhi" data-zoom-in="Zoom to Boston" data-zoom-out="Show the whole map">
+      <fieldset class="uhi-tabs">
+        <legend class="uhi-sr">Choose a map</legend>
+        <label><input type="radio" name="uhi-map" value="surface-temperature" checked><span>Surface temperature</span></label>
+        <label><input type="radio" name="uhi-map" value="land-cover"><span>Land cover</span></label>
+        <label><input type="radio" name="uhi-map" value="vegetation"><span>Vegetation</span></label>
+        <label><input type="radio" name="uhi-map" value="temperature-zones"><span>Temperature zones</span></label>
+        <label><input type="radio" name="uhi-map" value="census-tracts"><span>Census tracts</span></label>
+      </fieldset>
+      <div class="uhi-stage">
+        <div class="uhi-map" id="boston-uhi-map"></div>
+        <div class="uhi-swipe" hidden>
+          <span class="uhi-side-name uhi-side-name--left"></span>
+          <span class="uhi-side-name uhi-side-name--right"></span>
+          <input type="range" min="3" max="97" value="50" step="0.5" aria-label="Move the line between the two maps">
         </div>
       </div>
-      <div id="boston-uhi-context">
-        <div class="uhi-context-card active" data-layer-id="uhi-lst">
-          <div class="uhi-context-title">Map 1: Land Surface Temperature</div>
-          <p class="modal-overview">Shows classified surface temperature from the July 19, 2024 Landsat scene. Hottest zones concentrate in the dense urban core, establishing the baseline UHI pattern.</p>
+      <div class="uhi-panel">
+        <div class="uhi-tools">
+          <label for="uhi-compare">Compare with</label>
+          <select id="uhi-compare">
+            <option value="">Nothing</option>
+            <option value="surface-temperature">Surface temperature</option>
+            <option value="land-cover">Land cover</option>
+            <option value="vegetation">Vegetation</option>
+            <option value="temperature-zones">Temperature zones</option>
+            <option value="census-tracts">Census tracts</option>
+          </select>
+          <button type="button" id="uhi-zoom">Zoom to Boston</button>
         </div>
-        <div class="uhi-context-card" data-layer-id="uhi-land-cover">
-          <div class="uhi-context-title">Map 2: Land Cover Classification</div>
-          <p class="modal-overview">Displays NLCD classes with developed areas in warm tones and vegetation/water in cooler tones. This supports interpretation that land-cover composition explains thermal variation.</p>
-        </div>
-        <div class="uhi-context-card active" data-layer-id="uhi-ndvi">
-          <div class="uhi-context-title">Map 3: NDVI Vegetation Index</div>
-          <p class="modal-overview">NDVI ranges from near 0 (impervious) to near 1 (dense vegetation). Comparing with LST reveals an inverse vegetation-temperature relationship.</p>
-        </div>
-        <div class="uhi-context-card" data-layer-id="uhi-zone">
-          <div class="uhi-context-title">Map 4: Temperature Zone Classification</div>
-          <p class="modal-overview">Reclassified LST into Cool (18-28C), Moderate (28-34C), and Hot (34-41C) zones to identify intervention-priority areas.</p>
-        </div>
-        <div class="uhi-context-card" data-layer-id="uhi-tract">
-          <div class="uhi-context-title">Map 5: Mean LST by Census Tract</div>
-          <p class="modal-overview">Aggregates temperature to tract geography for policy framing; hotter tracts in Roxbury, Dorchester, and East Boston support an equity concern.</p>
-        </div>
+        <section class="uhi-card" data-map="surface-temperature" data-alt="Map of surface temperature in Greater Boston. The hottest land is in and around central Boston; the harbor and forests are coolest.">
+          <h3>Surface temperature</h3>
+          <p>The dense center of the region was hottest. The harbor, the Blue Hills and Middlesex Fells were much cooler.</p>
+          <div class="uhi-ramp uhi-ramp--heat"></div><div class="uhi-ticks"><span>15°C</span><span>25</span><span>35</span><span>45+</span></div><ul class="uhi-swatches"><li><i style="background:#bdbdbd"></i>Cloud</li></ul>
+        </section>
+        <section class="uhi-card" data-map="land-cover" data-alt="Map of land cover in Greater Boston. Dense development surrounds the harbor, with forest to the south and west." hidden>
+          <h3>Land cover</h3>
+          <p>What covered the ground in 2021. Darker gray means more buildings and pavement.</p>
+          <ul class="uhi-swatches"><li><i style="background:#35302f"></i>Developed, high</li><li><i style="background:#827c7a"></i>Developed, medium</li><li><i style="background:#bdb8b5"></i>Developed, low</li><li><i style="background:#e4e1de"></i>Developed, open</li><li><i style="background:#2f7d5b"></i>Forest</li><li><i style="background:#8fc7ad"></i>Wetland</li><li><i style="background:#e6d58f"></i>Grass, crops, bare land</li><li><i style="background:#a9cbe3"></i>Water</li></ul>
+        </section>
+        <section class="uhi-card" data-map="vegetation" data-alt="Map of vegetation in Greater Boston. Central Boston has the least; the suburbs and forests have the most." hidden>
+          <h3>Vegetation</h3>
+          <p>How green the land was that morning. The pattern is close to the reverse of the temperature map.</p>
+          <div class="uhi-ramp uhi-ramp--green"></div><div class="uhi-ticks"><span>Little</span><span>Dense</span></div><ul class="uhi-swatches"><li><i style="background:#cfdde8"></i>Water</li><li><i style="background:#bdbdbd"></i>Cloud</li></ul>
+        </section>
+        <section class="uhi-card" data-map="temperature-zones" data-alt="Map of four temperature zones in Greater Boston. The very hot zone is concentrated in and around central Boston." hidden>
+          <h3>Temperature zones</h3>
+          <p>The temperature map in four steps. 29% of all land was hot or very hot, and so was 91% of the most built-up land.</p>
+          <ul class="uhi-swatches"><li><i style="background:#fff1c4"></i>Cool: below 28°C</li><li><i style="background:#f9b45c"></i>Moderate: 28–34°C</li><li><i style="background:#d9482d"></i>Hot: 34–41°C</li><li><i style="background:#560d35"></i>Very hot: 41°C and above</li><li><i style="background:#bdbdbd"></i>Cloud</li></ul>
+        </section>
+        <section class="uhi-card" data-map="census-tracts" data-alt="Map of average surface temperature by census tract. The hottest tracts are in and around central Boston." hidden>
+          <h3>Census tracts</h3>
+          <p>The average for each census tract, a neighborhood-sized area used by the U.S. Census Bureau.</p>
+          <div class="uhi-ramp uhi-ramp--heat"></div><div class="uhi-ticks"><span>15°C</span><span>25</span><span>35</span><span>45+</span></div><ul class="uhi-swatches"><li><i style="background:#cfdde8"></i>Water</li><li><i style="background:#bdbdbd"></i>No data</li></ul>
+        </section>
       </div>
-    </div>
   </div>
 
-  <div class="modal-section">
-    <div class="modal-section-label">Key Methods</div>
-    <div class="uhi-methods-split">
-      <ul class="detail-list uhi-methods-list">
-        <li>Landsat thermal conversion to Celsius: (B10 x 0.00341802) + 149.0 - 273.15</li>
-        <li>Zonal Statistics for mean LST by NLCD land-cover class</li>
-        <li>NDVI derivation: (B5 - B4) / (B5 + B4)</li>
-        <li>LST reclassification into Cool (18-28C), Moderate (28-34C), and Hot (34-41C) zones</li>
-        <li>Zonal Statistics for mean LST by census tract</li>
-        <li>CRS harmonization to NAD 1983 UTM Zone 19N</li>
-      </ul>
-      <aside class="uhi-lc-stats" aria-label="Mean LST by NLCD class">
-        <div class="uhi-lc-stats-title">NLCD class mean LST</div>
-        <p class="uhi-lc-stats-ref">Zonal means from the July 19, 2024 scene; land-cover pattern in <strong>Map 2: Land Cover Classification</strong>.</p>
-        <table class="uhi-lc-table">
-          <thead>
-            <tr>
-              <th scope="col">Land-cover class</th>
-              <th scope="col">Mean LST (°C)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Open water</td>
-              <td>18.4</td>
-            </tr>
-            <tr>
-              <td>Forest (reference classes)</td>
-              <td>26.4</td>
-            </tr>
-            <tr>
-              <td>Developed, high intensity</td>
-              <td>40.4</td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="uhi-lc-gap">14C developed vs forest temperature gap</p>
-      </aside>
-    </div>
-  </div>
+  <div class="uhi-col">
+    <section>
+      <h3>Less green, more heat</h3>
+      <p>Land with little vegetation averaged about 40°C. The greenest land averaged under 28°C.</p>
+      <figure>
+        <svg viewBox="0 0 640 286" role="img" aria-label="Line chart. Average surface temperature falls from about 40°C where there is little vegetation to about 27°C where it is densest.">
+          <line x1="66" x2="622" y1="218.0" y2="218.0" class="uhi-grid"/><text x="57" y="222.0" text-anchor="end">20°C</text>
+          <line x1="66" x2="622" y1="150.0" y2="150.0" class="uhi-grid"/><text x="57" y="154.0" text-anchor="end">30°C</text>
+          <line x1="66" x2="622" y1="82.0" y2="82.0" class="uhi-grid"/><text x="57" y="86.0" text-anchor="end">40°C</text>
+          <line x1="66" x2="622" y1="14.0" y2="14.0" class="uhi-grid"/><text x="57" y="18.0" text-anchor="end">50°C</text>
+          <polygon class="uhi-band" points="80.6,52.0 109.9,47.9 139.2,46.4 168.4,49.5 197.7,53.5 226.9,56.8 256.2,60.1 285.5,63.4 314.7,66.9 344.0,72.1 373.3,76.8 402.5,83.2 431.8,90.6 461.1,98.5 490.3,107.0 519.6,115.6 548.8,125.5 578.1,145.0 607.4,145.5 607.4,184.7 578.1,183.5 548.8,172.5 519.6,166.0 490.3,160.2 461.1,154.5 431.8,148.8 402.5,143.2 373.3,138.6 344.0,134.1 314.7,130.8 285.5,126.3 256.2,123.5 226.9,121.6 197.7,118.9 168.4,115.5 139.2,116.0 109.9,117.0 80.6,149.0"/>
+          <polyline class="uhi-line" points="80.6,88.8 109.9,79.5 139.2,77.8 168.4,79.5 197.7,82.5 226.9,85.1 256.2,88.1 285.5,91.5 314.7,96.1 344.0,101.7 373.3,107.6 402.5,114.0 431.8,120.6 461.1,127.5 490.3,134.6 519.6,142.2 548.8,151.0 578.1,166.7 607.4,167.9"/>
+          <text x="66" y="256">Less vegetation</text><text x="622" y="256" text-anchor="end">More vegetation</text>
+        </svg>
+        <figcaption>Average surface temperature by amount of vegetation (correlation −0.77). The band covers the middle 80% of land. Water is left out: it has almost no vegetation, yet it was the coolest surface.</figcaption>
+      </figure>
+    </section>
 
-  <div class="uhi-bottom-split">
-    <div class="modal-section">
-      <div class="modal-section-label">Highlights</div>
-      <ul class="detail-list">
-        <li>End-to-end ArcGIS Pro raster and vector workflow from ingestion through thematic outputs</li>
-        <li>Integrated remote sensing, land-cover, and tract-level socioeconomic datasets</li>
-        <li>Dual summarization strategy: class-level and tract-level thermal aggregation</li>
-        <li>Policy-oriented framing through spatially explicit heat-zone interpretation</li>
-      </ul>
-    </div>
-  </div>
+    <section>
+      <h3>The more <span class="uhi-keep">built-up</span>, the hotter</h3>
+      <p>All developed land together averaged 34.3°C, about 7°C hotter than forest.</p>
+      <figure>
+        <ul class="uhi-bars" aria-label="Average surface temperature compared with forest, in degrees Celsius">
+          <li><span>Developed, high</span><span class="uhi-track"><span class="uhi-bar" style="left:var(--zero);width:calc(1.000 * (100% - var(--zero) - 46px))"></span><span class="uhi-val" style="left:calc(var(--zero) + 1.000 * (100% - var(--zero) - 46px) + 7px)">+12.4</span></span></li>
+          <li><span>Developed, medium</span><span class="uhi-track"><span class="uhi-bar" style="left:var(--zero);width:calc(0.615 * (100% - var(--zero) - 46px))"></span><span class="uhi-val" style="left:calc(var(--zero) + 0.615 * (100% - var(--zero) - 46px) + 7px)">+7.6</span></span></li>
+          <li><span>Developed, low</span><span class="uhi-track"><span class="uhi-bar" style="left:var(--zero);width:calc(0.379 * (100% - var(--zero) - 46px))"></span><span class="uhi-val" style="left:calc(var(--zero) + 0.379 * (100% - var(--zero) - 46px) + 7px)">+4.7</span></span></li>
+          <li><span>Developed, open</span><span class="uhi-track"><span class="uhi-bar" style="left:var(--zero);width:calc(0.231 * (100% - var(--zero) - 46px))"></span><span class="uhi-val" style="left:calc(var(--zero) + 0.231 * (100% - var(--zero) - 46px) + 7px)">+2.9</span></span></li>
+          <li><span>Forest</span><span class="uhi-track"><span class="uhi-val" style="left:calc(var(--zero) + 7px)">0</span></span></li>
+          <li class="uhi-below"><span>Water</span><span class="uhi-track"><span class="uhi-bar uhi-cool" style="right:calc(100% - var(--zero));width:calc(0.705 * (100% - var(--zero) - 46px))"></span><span class="uhi-val" style="right:calc(100% - var(--zero) + 0.705 * (100% - var(--zero) - 46px) + 7px)">−8.7</span></span></li>
+        </ul>
+        <figcaption>Difference from forest in °C. Forest averaged 27.1°C. “Developed, open” is mostly lawns and parks.</figcaption>
+      </figure>
+    </section>
 
+    <section>
+      <h3>Lower-income areas were hotter, but less so within Boston</h3>
+      <p>Across the mapped area, the lowest-income quarter of census tracts averaged about 6°C more than the highest-income quarter. Within Boston, the gap was about 1°C.</p>
+      <figure>
+        <svg viewBox="0 0 640 286" role="img" aria-label="Line chart. Across the whole map, average temperature falls from 39.6°C in the lowest-income quarter of tracts to 33.8°C in the highest. Within Boston it falls from 40.6°C to 39.4°C.">
+          <line x1="66" x2="622" y1="218.0" y2="218.0" class="uhi-grid"/><text x="57" y="222.0" text-anchor="end">32°C</text>
+          <line x1="66" x2="622" y1="142.8" y2="142.8" class="uhi-grid"/><text x="57" y="146.8" text-anchor="end">36°C</text>
+          <line x1="66" x2="622" y1="67.6" y2="67.6" class="uhi-grid"/><text x="57" y="71.6" text-anchor="end">40°C</text>
+          <polyline class="uhi-line uhi-region" points="104,76.1 252,121.6 400,142.8 548,184.0"/>
+          <circle class="uhi-region" cx="104" cy="76.1" r="5"/>
+          <circle class="uhi-region" cx="252" cy="121.6" r="5"/>
+          <circle class="uhi-region" cx="400" cy="142.8" r="5"/>
+          <circle class="uhi-region" cx="548" cy="184.0" r="5"/>
+          <polyline class="uhi-line uhi-city" points="104,55.6 252,66.3 400,77.2 548,78.1"/>
+          <circle class="uhi-city" cx="104" cy="55.6" r="5"/>
+          <circle class="uhi-city" cx="252" cy="66.3" r="5"/>
+          <circle class="uhi-city" cx="400" cy="77.2" r="5"/>
+          <circle class="uhi-city" cx="548" cy="78.1" r="5"/>
+          <text class="uhi-key uhi-city" x="548" y="64.1" text-anchor="end">Boston only</text><text class="uhi-key uhi-region" x="400" y="180.8" text-anchor="end">Whole map</text>
+          <text x="66" y="256">Lowest income</text><text x="622" y="256" text-anchor="end">Highest income</text>
+        </svg>
+        <figcaption>Average surface temperature of census tracts, in four equal groups by median household income (2020–2024).</figcaption>
+      </figure>
+      <p>Boston’s hottest neighborhoods were Allston, South Boston and the North End, at 41–42°C. West Roxbury, the coolest on the mainland, averaged 35°C.</p>
+    </section>
+
+    <footer class="uhi-foot">
+      <p>This is one mostly clear morning, so it doesn’t show afternoon peaks, nighttime heat or a typical summer.</p>
+      <details>
+        <summary>How the maps were made</summary>
+        <ul>
+          <li>Surface temperature in °C: Landsat band 10 × 0.00341802 + 149 − 273.15, taken at 11:26 AM.</li>
+          <li>Vegetation is NDVI: (band 5 − band 4) / (band 5 + band 4).</li>
+          <li>Clouds and their shadows are left out of every average.</li>
+          <li>All five maps share one grid: UTM Zone 19N, 30-meter cells.</li>
+          <li>First made in ArcGIS Pro, then rebuilt in Python in December 2026.</li>
+        </ul>
+      </details>
+      <p>Data: <a href="https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2" target="_blank" rel="noopener noreferrer">USGS Landsat 8</a>, <a href="https://www.mrlc.gov/data/type/land-cover" target="_blank" rel="noopener noreferrer">NLCD 2021</a>, <a href="https://censusreporter.org/tables/B19013/" target="_blank" rel="noopener noreferrer">U.S. Census Bureau</a>, <a href="https://data.boston.gov/dataset/5997399b-c665-4600-848f-a2a32834f009" target="_blank" rel="noopener noreferrer">City of Boston</a>.</p>
+    </footer>
+  </div>
 </div>

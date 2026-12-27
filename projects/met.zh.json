@@ -2,7 +2,6 @@
   "id": "met",
   "cardTitle": "极端天气温度实时预测",
   "cardDesc": "结合 21 个 NWP 模型与 100+ 个 ASOS/METAR 站点的概率化温度预报。",
-  "cardFooterTag": "Python · 气象学",
   "label": "",
   "title": "极端天气温度实时预测",
   "statusTag": "项目进行中",

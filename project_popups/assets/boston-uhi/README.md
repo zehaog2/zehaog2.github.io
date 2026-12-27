@@ -1,15 +1,5 @@
-Place Boston UHI popup images in this folder with these filenames:
+# Boston Urban Heat Island maps
 
-- uhi-01-heat-gradient.png
-- uhi-02-land-cover.png
-- uhi-03-ndvi.png
-- uhi-04-zone-class.png
-- uhi-05-tract-heat.png
-
-Expected source paths from analysis notes:
-
-- FinalProject/_ppt_extracted_media/image1.png
-- FinalProject/_ppt_extracted_media/image3.png
-- FinalProject/_ppt_extracted_media/image2.png
-- FinalProject/_ppt_extracted_media/image4.png
-- (fifth map image path as available)
+The five `.webp` maps and `overlay.json` (outlines and place names) are written by `analysis/boston-uhi/build_maps.py`.
+Every number on the page comes from `analysis/boston-uhi/numbers.json`, written by the same script.
+The original ArcGIS Pro exports are in `analysis/boston-uhi/original-arcgis-maps`.

@@ -169,130 +169,174 @@
     );
   }
 
+  /* Boston Urban Heat Island: five maps on one grid, one at a time or two side by side with a sliding line. */
   function initBostonUhiInteractive() {
+    const root = document.getElementById('boston-uhi');
     const mapEl = document.getElementById('boston-uhi-map');
-    const controls = document.getElementById('boston-uhi-controls');
-    if (!mapEl || !controls || !window.L) return;
-    if (mapEl.dataset.initialized === 'true') return;
-    mapEl.dataset.initialized = 'true';
+    if (!root || !mapEl || !window.L) return;
+
+    const folder = 'project_popups/assets/boston-uhi/';
+    const width = 1830; // map cells, the same for every image
+    const height = 1610;
+    const at = ([x, y]) => [height - y, x];
+    const whole = L.latLngBounds([0, 0], [height, width]);
 
     const map = L.map(mapEl, {
       crs: L.CRS.Simple,
-      zoomControl: true,
       attributionControl: false,
-      minZoom: -1,
-      maxZoom: 3,
-      dragging: true,
-      keyboard: false,
+      zoomSnap: 0,
+      zoomAnimation: false,
+      scrollWheelZoom: false, // the wheel scrolls the page
       boxZoom: false,
-      touchZoom: true,
-      doubleClickZoom: true,
-      scrollWheelZoom: false,
+      dragging: false, // turned on once zoomed in, so a finger on the map still scrolls the page
+      maxBounds: whole,
+      maxBoundsViscosity: 1,
+    });
+    const panes = ['left', 'right'].map((side) => map.createPane(side));
+    panes.forEach((pane) => {
+      pane.style.zIndex = 250;
     });
 
-    const bounds = [[0, 0], [1000, 1000]];
-    const layerDefs = {
-      'uhi-lst': 'project_popups/assets/boston-uhi/uhi-01-heat-gradient.png',
-      'uhi-land-cover': 'project_popups/assets/boston-uhi/uhi-02-land-cover.png',
-      'uhi-ndvi': 'project_popups/assets/boston-uhi/uhi-03-ndvi.png',
-      'uhi-zone': 'project_popups/assets/boston-uhi/uhi-04-zone-class.png',
-      'uhi-tract': 'project_popups/assets/boston-uhi/uhi-05-tract-heat.png',
-    };
-    const layers = {};
-    Object.keys(layerDefs).forEach((id) => {
-      layers[id] = L.imageOverlay(layerDefs[id], bounds, { opacity: 0.78 });
-    });
+    const cards = Array.from(root.querySelectorAll('.uhi-card'));
+    const tabs = Array.from(root.querySelectorAll('input[name="uhi-map"]'));
+    const compare = root.querySelector('#uhi-compare');
+    const zoomButton = root.querySelector('#uhi-zoom');
+    const swipe = root.querySelector('.uhi-swipe');
+    const slider = swipe.querySelector('input');
+    const names = swipe.querySelectorAll('.uhi-side-name');
+    const card = (id) => cards.find((c) => c.dataset.map === id);
+    const shown = [null, null];
+    let boston = null;
+    const labels = [];
 
-    map.fitBounds(bounds, { padding: [56, 56], animate: false });
-    map.setMaxBounds(bounds);
-
-    // Keep the map frame static while zooming toward cursor position.
-    mapEl.addEventListener(
-      'wheel',
-      (e) => {
-        e.preventDefault();
-        const dir = e.deltaY < 0 ? 1 : -1;
-        const nextZoom = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), map.getZoom() + dir));
-        map.setZoomAround(map.mouseEventToContainerPoint(e), nextZoom);
-      },
-      { passive: false }
-    );
-
-    const contextCards = Array.from(document.querySelectorAll('#boston-uhi-context .uhi-context-card'));
-    const inputs = Array.from(controls.querySelectorAll('input[type="checkbox"][data-layer]'));
-    const opacityPanel = document.getElementById('boston-uhi-opacity');
-    const sliderRows = opacityPanel
-      ? Array.from(opacityPanel.querySelectorAll('.uhi-opacity-row[data-layer-id]'))
-      : [];
-    const sliders = opacityPanel
-      ? Array.from(opacityPanel.querySelectorAll('input[type="range"][data-opacity-layer]'))
-      : [];
-    function syncContext(layerId, enabled) {
-      const card = contextCards.find((n) => n.dataset.layerId === layerId);
-      if (!card) return;
-      card.classList.toggle('active', enabled);
+    function show(side, id) {
+      if (shown[side] && shown[side].id === id) return;
+      if (shown[side]) shown[side].layer.remove();
+      shown[side] = id
+        ? {
+            id,
+            layer: L.imageOverlay(folder + id + '.webp', whole, {
+              pane: ['left', 'right'][side],
+              alt: card(id).dataset.alt,
+            }).addTo(map),
+          }
+        : null;
     }
 
-    function updateLayerOpacities() {
-      const activeIds = inputs
-        .filter((n) => n.checked)
-        .map((n) => n.dataset.layer)
-        .filter(Boolean);
-      Object.keys(layers).forEach((id) => {
-        const slider = sliders.find((s) => s.dataset.opacityLayer === id);
-        const sliderOpacity = slider ? Number(slider.value) / 100 : 0.9;
-        layers[id].setOpacity(sliderOpacity);
-      });
-      if (activeIds.length >= 1) {
-        const topLayer = layers[activeIds[activeIds.length - 1]];
-        if (topLayer) topLayer.bringToFront();
-      }
+    function clip() {
+      const two = Boolean(shown[1]);
+      const size = map.getSize();
+      const from = map.containerPointToLayerPoint([0, 0]);
+      const to = map.containerPointToLayerPoint(size);
+      const x = from.x + (size.x * slider.value) / 100;
+      panes[0].style.clip = two ? `rect(${from.y}px, ${x}px, ${to.y}px, ${from.x}px)` : '';
+      panes[1].style.clip = two ? `rect(${from.y}px, ${to.x}px, ${to.y}px, ${x}px)` : '';
+      swipe.style.setProperty('--line', slider.value + '%');
     }
 
-    function syncOpacityRows() {
-      const activeSet = new Set(
-        inputs.filter((n) => n.checked).map((n) => n.dataset.layer).filter(Boolean)
-      );
-      sliderRows.forEach((row) => {
-        row.classList.toggle('active', activeSet.has(row.dataset.layerId));
+    function update() {
+      const left = tabs.find((t) => t.checked).value;
+      if (compare.value === left) compare.value = '';
+      const right = compare.value;
+      Array.from(compare.options).forEach((o) => {
+        o.disabled = o.value === left;
       });
-      if (opacityPanel) {
-        opacityPanel.style.display = activeSet.size ? '' : 'none';
-      }
+      show(0, left);
+      show(1, right);
+      cards.forEach((c) => {
+        c.hidden = c.dataset.map !== left && c.dataset.map !== right;
+        c.style.order = c.dataset.map === right ? 1 : 0;
+      });
+      swipe.hidden = !right;
+      [left, right].forEach((id, i) => {
+        names[i].textContent = id ? card(id).querySelector('h3').textContent : '';
+      });
+      clip();
+      placeNames();
     }
 
-    inputs.forEach((input) => {
-      const layerId = input.dataset.layer;
-      const layer = layers[layerId];
-      if (!layer) return;
-      if (input.checked) {
-        layer.addTo(map);
-      }
-      syncContext(layerId, input.checked);
-      input.addEventListener('change', () => {
-        const checkedCount = inputs.filter((n) => n.checked).length;
-        if (checkedCount > 2) {
-          input.checked = false;
-          return;
-        }
-        if (input.checked) {
-          layer.addTo(map);
-        } else {
-          map.removeLayer(layer);
-        }
-        syncContext(layerId, input.checked);
-        syncOpacityRows();
-        updateLayerOpacities();
+    const zoomedIn = () => map.getZoom() > map.getMinZoom() + 0.05;
+
+    function fitWhole() {
+      map.setMinZoom(0 - 10);
+      map.fitBounds(whole, { animate: false });
+      map.setMinZoom(map.getZoom());
+    }
+
+    // Show names in order of importance. Hide any that would be cut off or overlap something already shown.
+    function placeNames() {
+      const edge = mapEl.getBoundingClientRect();
+      const taken = [mapEl.querySelector('.leaflet-control-zoom'), ...(swipe.hidden ? [] : names)].map((el) => el.getBoundingClientRect());
+      labels.forEach((el) => {
+        el.style.visibility = '';
+        const r = el.getBoundingClientRect();
+        if (!r.width) return;
+        const cut = r.left < edge.left || r.right > edge.right || r.top < edge.top || r.bottom > edge.bottom;
+        const hit = cut || taken.some((t) => r.left < t.right + 3 && r.right > t.left - 3 && r.top < t.bottom + 1 && r.bottom > t.top - 1);
+        if (hit) el.style.visibility = 'hidden';
+        else taken.push(r);
       });
-    });
+    }
 
-    sliders.forEach((slider) => {
-      slider.addEventListener('input', updateLayerOpacities);
-    });
+    function onView() {
+      const close = zoomedIn();
+      if (close) map.dragging.enable();
+      else map.dragging.disable();
+      mapEl.classList.toggle('is-close', close);
+      zoomButton.textContent = close ? root.dataset.zoomOut : root.dataset.zoomIn;
+      clip();
+      placeNames();
+    }
 
-    syncOpacityRows();
-    updateLayerOpacities();
-    setTimeout(() => map.invalidateSize(), 0);
+    map.setMaxZoom(1.5);
+    fitWhole();
+    map.on('zoomend', onView);
+    map.on('move', clip);
+    map.on('moveend', placeNames);
+    tabs.forEach((t) => t.addEventListener('change', update));
+    compare.addEventListener('change', update);
+    slider.addEventListener('input', clip);
+    zoomButton.addEventListener('click', () => {
+      if (zoomedIn() || !boston) fitWhole();
+      else map.fitBounds(boston, { animate: false });
+      onView();
+    });
+    update();
+    onView();
+
+    new ResizeObserver(() => {
+      if (!mapEl.isConnected) {
+        map.remove();
+        return;
+      }
+      const close = zoomedIn();
+      map.invalidateSize({ animate: false });
+      if (!close) fitWhole();
+      onView();
+    }).observe(mapEl);
+
+    fetch(folder + 'overlay.json?v=' + encodeURIComponent(assetVersion || '1'))
+      .then((r) => r.json())
+      .then((o) => {
+        if (!mapEl.isConnected) return;
+        const lines = (rings, className) =>
+          L.polygon(rings.map((r) => r.map(at)), { className, fill: false, interactive: false }).addTo(map);
+        lines(o.hoods, 'uhi-hoods');
+        lines(o.boston, 'uhi-boston uhi-boston--halo');
+        boston = lines(o.boston, 'uhi-boston').getBounds();
+        o.labels.forEach(([name, x, y, rank]) => {
+          const text = document.createElement('span');
+          text.textContent = name;
+          L.marker(at([x, y]), {
+            icon: L.divIcon({ className: 'uhi-label uhi-label--' + rank, html: text, iconSize: [0, 0] }),
+            interactive: false,
+            keyboard: false,
+          }).addTo(map);
+          labels.push(text);
+        });
+        placeNames();
+      })
+      .catch(() => {}); // the maps still work without place names
   }
 
   function getFocusableInModal() {
@@ -365,7 +409,7 @@
     const labelText = p.label != null && String(p.label).trim() ? String(p.label).trim() : '';
     const statusTagText = p.statusTag != null && String(p.statusTag).trim() ? String(p.statusTag).trim() : '';
     const isPublished = isProjectPublished(p);
-    const hideModalHeading = p.id === 'boston-uhi' || !isPublished;
+    const hideModalHeading = !isPublished;
     const modalHeaderClass =
       'modal-header' +
       (hideModalHeading ? ' modal-header--minimal' : '') +
@@ -482,13 +526,8 @@
   function renderProjectCardMarkup(p, i) {
     const bgStyle = cardBackgroundStyle(p);
     const cls = cardClass(p);
-    const footerRaw = p.cardFooterTag != null ? String(p.cardFooterTag).trim() : '';
-    const footerHtml = footerRaw
-      ? `<div class="card-tags card-tags--footer"><span class="tag">${escapeHtml(footerRaw)}</span></div>`
-      : '';
     const inner =
       `<div class="card-title">${escapeHtml(p.cardTitle)}</div>` +
-      footerHtml +
       '<div class="card-arrow">↗</div>';
     const styleAttr = bgStyle ? ` style="${bgStyle}"` : '';
     const href = projectCardLink(p);

@@ -2,7 +2,6 @@
   "id": "met",
   "cardTitle": "Volatile Weather Temperature Nowcasting",
   "cardDesc": "Probabilistic temperature forecasting across 100+ stations using 21 NWP ensemble models.",
-  "cardFooterTag": "Python · Meteorology",
   "label": "",
   "title": "Volatile Weather Temperature Nowcasting",
   "statusTag": "Project Ongoing",

@@ -1,0 +1,122 @@
+[
+ {
+  "name": "Cambridge",
+  "lat": 42.3751,
+  "lon": -71.1056,
+  "rank": 1
+ },
+ {
+  "name": "Quincy",
+  "lat": 42.2529,
+  "lon": -71.0023,
+  "rank": 1
+ },
+ {
+  "name": "Lynn",
+  "lat": 42.4668,
+  "lon": -70.9495,
+  "rank": 1
+ },
+ {
+  "name": "Waltham",
+  "lat": 42.3765,
+  "lon": -71.2356,
+  "rank": 1
+ },
+ {
+  "name": "Woburn",
+  "lat": 42.4793,
+  "lon": -71.1523,
+  "rank": 1
+ },
+ {
+  "name": "Newton",
+  "lat": 42.3371,
+  "lon": -71.2092,
+  "rank": 2
+ },
+ {
+  "name": "Malden",
+  "lat": 42.4251,
+  "lon": -71.0662,
+  "rank": 2
+ },
+ {
+  "name": "Dedham",
+  "lat": 42.2418,
+  "lon": -71.1662,
+  "rank": 2
+ },
+ {
+  "name": "Braintree",
+  "lat": 42.2223,
+  "lon": -70.9995,
+  "rank": 2
+ },
+ {
+  "name": "Framingham",
+  "lat": 42.2793,
+  "lon": -71.4162,
+  "rank": 1
+ },
+ {
+  "name": "Wellesley",
+  "lat": 42.2965,
+  "lon": -71.2926,
+  "rank": 2
+ },
+ {
+  "name": "Lexington",
+  "lat": 42.4473,
+  "lon": -71.2245,
+  "rank": 2
+ },
+ {
+  "name": "Norwood",
+  "lat": 42.1946,
+  "lon": -71.1995,
+  "rank": 2
+ },
+ {
+  "name": "Peabody",
+  "lat": 42.5279,
+  "lon": -70.9287,
+  "rank": 2
+ },
+ {
+  "name": "Hingham",
+  "lat": 42.2418,
+  "lon": -70.8898,
+  "rank": 2
+ },
+ {
+  "name": "Randolph",
+  "lat": 42.1626,
+  "lon": -71.0412,
+  "rank": 2
+ },
+ {
+  "name": "Logan Airport",
+  "lat": 42.3606,
+  "lon": -71.0097,
+  "rank": 2
+ },
+ {
+  "name": "Middlesex Fells",
+  "lat": 42.4552,
+  "lon": -71.118,
+  "rank": 2
+ },
+ {
+  "name": "Blue Hills",
+  "lat": 42.2201,
+  "lon": -71.0818,
+  "rank": 1
+ },
+ {
+  "name": "Boston",
+  "lat": 42.316,
+  "lon": -71.085,
+  "rank": 0
+ }
+]
