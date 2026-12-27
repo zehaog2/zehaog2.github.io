@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plate Gap (EN)</title>
+<meta name="description" content="Mark what you eat and see which nutrients look low. 点一点平时吃的，看看哪些营养可能不够。">
+<style id="css-en">
+/*en/style.css*/</style>
+<style id="css-zh" media="not all">
+/*zh/style.css*/</style>
+<style>
+/* The EN / 中文 switch. It sits in the header of whichever version is showing. */
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center}
+.top p{grid-column:1/-1}
+.lang{display:flex;background:var(--paper);border:1px solid var(--ink)}
+.lang button{min-width:52px;height:44px;padding:0 12px;background:none;border:0;border-radius:0;font-size:.9375rem;color:var(--soft)}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}
+@media print{.lang{display:none}}
+</style>
+</head>
+<body>
+<div class="lang" id="lang" role="group" aria-label="Language / 语言">
+  <button type="button" value="en" lang="en">EN</button>
+  <button type="button" value="zh" lang="zh-Hans">中文</button>
+</div>
+
+<template id="en">
+<!--en/body.html--></template>
+
+<template id="zh">
+<!--zh/body.html--></template>
+
+<script>
+/* Two separate versions, one on screen at a time. Switching keeps what was marked in each. */
+var START = {
+  en: function (pane) { var module = {};
+/*en/data.js*/ var PLATE_DATA = module.exports;
+/*en/engine.js*/ var PlateGap = module.exports;
+/*en/app.js*/  },
+  zh: function (pane) { var module = {};
+/*zh/data.js*/ var PLATE_DATA = module.exports;
+/*zh/engine.js*/ var PlateGap = module.exports;
+/*zh/app.js*/  }
+};
+(function () {
+  'use strict';
+  var TITLE = { en: 'Plate Gap (EN)', zh: '营养缺口' }, panes = {}, now = null;
+  var lang = document.getElementById('lang'), buttons = [].slice.call(lang.children);
+
+  // ?lang=zh in the link, then the choice made on the home page, then the browser's language
+  function first() {
+    var asked = (/[?&]lang=(en|zh)/.exec(location.search) || [])[1], saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    return asked || (START[saved] ? saved : /^zh/i.test(navigator.language || '') ? 'zh' : 'en');
+  }
+  function show(id) {
+    if (id === now) return;
+    var isNew = !panes[id];
+    if (isNew) {
+      panes[id] = document.createElement('div');
+      panes[id].append(document.getElementById(id).content.cloneNode(true));
+    }
+    document.documentElement.lang = id === 'zh' ? 'zh-Hans' : 'en';
+    document.title = TITLE[id];
+    ['en', 'zh'].forEach(function (k) { document.getElementById('css-' + k).media = k === id ? 'all' : 'not all'; });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.value === id)); });
+    panes[id].querySelector('h1').after(lang);
+    if (now) panes[now].remove();
+    document.body.prepend(panes[id]);
+    now = id;
+    if (isNew) START[id](panes[id]);
+    if (isNew && id === 'en') { // the Chinese version asks nothing of other sites
+      var font = document.createElement('link');
+      font.rel = 'stylesheet';
+      font.href = 'https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&display=swap';
+      document.head.append(font);
+    }
+  }
+  lang.onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    show(b.value); b.focus({ preventScroll: true });
+    try { history.replaceState(null, '', '?lang=' + b.value); } catch (e) {} // so a copied link opens the same version
+  };
+  show(first());
+})();
+</script>
+</body>
+</html>

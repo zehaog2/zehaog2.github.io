@@ -1,0 +1,43 @@
+<header class="top">
+  <h1>营养缺口</h1>
+  <p>点一点平时吃的，看看哪些营养可能不够。</p>
+</header>
+<main>
+  <section id="eat" aria-labelledby="eat-h">
+    <h2 id="eat-h">平时吃什么</h2>
+    <fieldset class="levels"><legend>先选多常吃，再点食物</legend><div id="levels"></div></fieldset>
+    <label class="find"><span class="sr">找食物</span>
+      <input id="find" type="search" placeholder="找食物，比如：鸡毛菜" autocomplete="off" enterkeyhint="search"></label>
+    <div class="tabs" id="tabs" role="tablist" aria-label="食物分类"></div>
+    <div class="chips" id="chips" role="tabpanel"></div>
+    <div class="foot">
+      <p id="marked" aria-live="polite"></p>
+      <button type="button" class="plain" id="clear" hidden>全部清除</button>
+      <button type="button" class="solid" id="next"></button>
+    </div>
+  </section>
+
+  <section id="you" aria-labelledby="you-h">
+    <h2 id="you-h">关于你 <span>选填</span></h2>
+    <form id="form" autocomplete="off">
+      <label>年龄<input name="age" type="number" inputmode="numeric" min="4" max="120"></label>
+      <fieldset class="seg"><legend>性别</legend>
+        <label><input type="radio" name="sex" value="female"><span>女</span></label>
+        <label><input type="radio" name="sex" value="male"><span>男</span></label>
+      </fieldset>
+      <label>体重（公斤）<input name="weight" type="number" inputmode="decimal" min="12" max="300" step="any"></label>
+      <label>活动量<select name="activity">
+        <option value="light">坐着多</option><option value="moderate">走动多</option><option value="heavy">体力活多</option></select></label>
+      <label class="wide" id="stage-row" hidden>怀孕或哺乳<select name="stage">
+        <option value="">都不是</option><option value="pregnant">怀孕（中晚期）</option><option value="breastfeeding">哺乳</option></select></label>
+    </form>
+    <p class="error" id="form-error" role="alert"></p>
+  </section>
+
+  <section id="label" class="label" aria-labelledby="label-h"></section>
+</main>
+<footer>
+  <p>粗略估算，不是医疗建议。不保存，也不上传。</p>
+  <p>食物数据参考《中国食物成分表》、台湾食品营养成分资料库、美国农业部食物数据库；需要量参考《中国居民膳食营养素参考摄入量（2023版）》。</p>
+</footer>
+<a class="bar" id="bar" href="#label"></a>

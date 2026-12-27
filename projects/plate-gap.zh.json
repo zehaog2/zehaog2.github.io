@@ -1,0 +1,8 @@
+{
+  "id": "plate-gap",
+  "cardTitle": "营养缺口",
+  "cardDesc": "点一点平时吃的，看看哪些营养可能不够。中英文两个版本。",
+  "cardFooterTag": "JavaScript · 营养",
+  "backgroundImage": "plate-gap.jpg",
+  "cardLink": "Plate_Gap/index.html?lang=zh"
+}
