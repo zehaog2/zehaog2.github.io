@@ -2,7 +2,7 @@
    A visit counts at the first touch, key press or mouse move, so pages opened by a bot that only loads them are left out. The counter also drops known bots,
    and the same person coming back to a page within 8 hours counts once.
    Never counted: automated browsers, copies on other addresses, and a browser that opened https://zehaog2.github.io/#skip-my-visits (#count-my-visits undoes it).
-   The website's js/visits.js and Plate Gap's visits.js are the same file. */
+   Plate Gap is on its own address, https://plategap.github.io, with its own counter. */
 var countVisit = (function () {
   'use strict';
   var COUNTER = 'https://zehaog2.goatcounter.com/count', KEY = 'skip-my-visits';

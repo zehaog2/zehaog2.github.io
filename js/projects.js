@@ -81,6 +81,7 @@
     const trimmed = url.trim();
     if (!trimmed || trimmed.includes('..')) return null;
     if (/^(javascript|data|vbscript):/i.test(trimmed)) return null;
+    if (/^https:\/\/plategap\.github\.io\//.test(trimmed)) return trimmed; // Plate Gap has its own address
     if (/^https?:\/\//i.test(trimmed)) return null;
     if (trimmed.startsWith('//')) return null;
     return trimmed;
