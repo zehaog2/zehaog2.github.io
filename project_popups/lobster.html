@@ -1,218 +1,116 @@
 <div class="project-popup-content lobster-popup">
-  <div class="modal-section">
-    <div class="modal-section-label">Overview</div>
-    <p class="modal-overview">
-      This case study models how water temperature shapes <strong>survival</strong>, <strong>growth</strong>, and <strong>developmental timing</strong> in American lobster (<em>Homarus americanus</em>) larvae from stage I through stage V, using open experimental data from the Gulf of Maine (Boothbay, 2021–2022). Rising temperatures in the Gulf motivate quantifying thermal thresholds and non-linear responses during the most vulnerable early life stages.
-    </p>
-    <p class="modal-overview lobster-credit">
-      co-authored with Palak Tanwar
-    </p>
-  </div>
+  <div class="lob-col">
+    <p class="lob-lead">Lobster larvae caught in the wild coped with cold and warm water better than larvae raised in a lab. In the coldest tank, 65% of the wild ones survived. Every lab-raised one died.</p>
+    <p class="lob-meta">586 larvae from the Gulf of Maine, tested in 2021 and 2022. A new look at public data from marine scientists Eric Annis, Markus Frederich and Douglas Rasher.</p>
 
-  <div class="modal-section">
-    <div class="modal-section-label">Key Results</div>
-    <div class="metrics">
-      <div class="metric">
-        <div class="metric-value">88.6%</div>
-        <div class="metric-label">Peak survival at 18°C</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value">0.899</div>
-        <div class="metric-label">Best AUC-ROC (RF)</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value">74.6%</div>
-        <div class="metric-label">Gini importance: temp</div>
-      </div>
-    </div>
-  </div>
+    <section>
+      <h3>Wild and lab-raised larvae, tank by tank</h3>
+      <p>Each larva stayed at one temperature until it molted, died or the trial ended. These are stage IV larvae, which are nearly ready to settle on the seabed. It’s the only stage tested from both groups.</p>
+      <figure>
+        <ul class="lob-vs">
+          <li><span class="lob-deg">3°C</span>
+            <span class="lob-row lob-wild"><span class="lob-who">Wild</span><span class="lob-track"><span class="lob-scale"><i class="lob-ci" style="left:43.3%;width:38.6%"></i><i class="lob-dot" style="left:65.0%"></i></span></span><span class="lob-val"><b>65%</b> 13/20</span></span>
+            <span class="lob-row lob-lab"><span class="lob-who">Lab</span><span class="lob-track"><span class="lob-scale"><i class="lob-ci" style="left:0.0%;width:16.1%"></i><i class="lob-dot" style="left:0.0%"></i></span></span><span class="lob-val"><b>0%</b> 0/20</span></span>
+          </li>
+          <li><span class="lob-deg">8°C</span>
+            <span class="lob-row lob-wild"><span class="lob-who">Wild</span><span class="lob-track"><span class="lob-scale"><i class="lob-ci" style="left:48.8%;width:32.0%"></i><i class="lob-dot" style="left:66.7%"></i></span></span><span class="lob-val"><b>67%</b> 20/30</span></span>
+            <span class="lob-row lob-lab"><span class="lob-who">Lab</span><span class="lob-track"><span class="lob-scale"><i class="lob-ci" style="left:26.5%;width:34.4%"></i><i class="lob-dot" style="left:42.9%"></i></span></span><span class="lob-val"><b>43%</b> 12/28</span></span>
+          </li>
+          <li><span class="lob-deg">18°C</span>
+            <span class="lob-row lob-wild"><span class="lob-who">Wild</span><span class="lob-track"><span class="lob-scale"><i class="lob-ci" style="left:87.5%;width:12.5%"></i><i class="lob-dot" style="left:100.0%"></i></span></span><span class="lob-val"><b>100%</b> 27/27</span></span>
+            <span class="lob-row lob-lab"><span class="lob-who">Lab</span><span class="lob-track"><span class="lob-scale"><i class="lob-ci" style="left:66.4%;width:26.3%"></i><i class="lob-dot" style="left:83.3%"></i></span></span><span class="lob-val"><b>83%</b> 25/30</span></span>
+          </li>
+          <li><span class="lob-deg">26°C</span>
+            <span class="lob-row lob-wild"><span class="lob-who">Wild</span><span class="lob-track"><span class="lob-scale"><i class="lob-ci" style="left:82.3%;width:17.1%"></i><i class="lob-dot" style="left:96.4%"></i></span></span><span class="lob-val"><b>96%</b> 27/28</span></span>
+            <span class="lob-row lob-lab"><span class="lob-who">Lab</span><span class="lob-track"><span class="lob-scale"><i class="lob-ci" style="left:52.1%;width:31.2%"></i><i class="lob-dot" style="left:70.0%"></i></span></span><span class="lob-val"><b>70%</b> 21/30</span></span>
+          </li>
+          <li><span class="lob-deg">30°C</span>
+            <span class="lob-row lob-wild"><span class="lob-who">Wild</span><span class="lob-track"><span class="lob-scale"><i class="lob-ci" style="left:0.0%;width:16.1%"></i><i class="lob-dot" style="left:0.0%"></i></span></span><span class="lob-val"><b>0%</b> 0/20</span></span>
+            <span class="lob-row lob-lab"><span class="lob-who">Lab</span><span class="lob-track"><span class="lob-scale"><i class="lob-ci" style="left:0.0%;width:19.4%"></i><i class="lob-dot" style="left:0.0%"></i></span></span><span class="lob-val"><b>0%</b> 0/16</span></span>
+          </li>
+        </ul>
+        <div class="lob-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+        <figcaption>Share that survived, with the number of larvae. The bars are 95% intervals. Lab-raised larvae grew up at 18°C on brine shrimp.</figcaption>
+      </figure>
+      <p>With groups this small, the gaps at 8°C and 18°C could be chance on their own. But wild larvae came out ahead in both years, at every temperature except 30°C, where all the larvae died within eight days.</p>
+      <p>At 3°C, ten wild larvae were still alive after five months without molting. The lab-raised ones were all dead within 20 days. The scientists who ran the experiment <a href="https://doi.org/10.1111/gcb.70154" target="_blank" rel="noopener noreferrer">reported the same gap</a> in 2025.</p>
+    </section>
 
-  <div class="modal-section">
-    <div class="modal-section-label">Data</div>
-    <p class="modal-overview">
-      Source: Annis, Frederich &amp; Rasher (2025), BCO-DMO dataset 939825 — larvae reared after acclimation at 18°C, then held at treatment temperatures until molt or death; wild-caught stage IV included. Carapace length (ImageJ) and dry weight (60°C, 24h) recorded for survivors where applicable.
-    </p>
-    <p class="modal-overview">
-      <a href="https://www.bco-dmo.org/dataset/939825#data-files" target="_blank" rel="noopener noreferrer">BCO-DMO dataset 939825 (data files)</a>
-      ·
-      <a href="https://doi.org/10.26008/1912/bco-dmo.939825.1" target="_blank" rel="noopener noreferrer">doi:10.26008/1912/bco-dmo.939825.1</a>
-    </p>
-  </div>
+    <section>
+      <h3>In the lab group, 18°C was usually safest</h3>
+      <p>The youngest larvae had the hardest time in warm water. Only 30% of stage I survived at 26°C, compared with 90% at 18°C. Stages II and V did slightly better at 26°C, but by margins small enough to be chance.</p>
+      <figure>
+        <table class="lob-heat">
+          <thead><tr><th scope="col">Stage</th><th scope="col">3°C</th><th scope="col">8°C</th><th scope="col">18°C</th><th scope="col">26°C</th><th scope="col">30°C</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">I</th><td class="lob-none"><span aria-hidden="true">–</span><span class="lob-sr">No result</span></td><td style="background:#a4c5bc">40%</td><td class="lob-on-dark" style="background:#346b8c">90%</td><td style="background:#b9cdbc">30%</td><td class="lob-none"><span aria-hidden="true">–</span><span class="lob-sr">No result</span></td></tr>
+            <tr><th scope="row">II</th><td class="lob-none"><span aria-hidden="true">–</span><span class="lob-sr">No result</span></td><td style="background:#b9cdbc">30%</td><td style="background:#5a8da0">73%</td><td class="lob-on-dark" style="background:#3b7290">87%</td><td class="lob-none"><span aria-hidden="true">–</span><span class="lob-sr">No result</span></td></tr>
+            <tr><th scope="row">III</th><td class="lob-none"><span aria-hidden="true">–</span><span class="lob-sr">No result</span></td><td style="background:#b7cdbc">31%</td><td class="lob-on-dark" style="background:#2c6588">93%</td><td style="background:#96c0bc">47%</td><td class="lob-none"><span aria-hidden="true">–</span><span class="lob-sr">No result</span></td></tr>
+            <tr><th scope="row">IV</th><td style="background:#f7e6bd">0%</td><td style="background:#9ec3bc">43%</td><td class="lob-on-dark" style="background:#437994">83%</td><td style="background:#6194a4">70%</td><td style="background:#f7e6bd">0%</td></tr>
+            <tr><th scope="row">V</th><td class="lob-none"><span aria-hidden="true">–</span><span class="lob-sr">No result</span></td><td class="lob-none"><span aria-hidden="true">–</span><span class="lob-sr">No result</span></td><td class="lob-on-dark" style="background:#346b8c">90%</td><td class="lob-on-dark" style="background:#1d5780">100%</td><td class="lob-none"><span aria-hidden="true">–</span><span class="lob-sr">No result</span></td></tr>
+          </tbody>
+        </table>
+        <figcaption>Survival of lab-raised larvae. Each result covers 28 to 30 larvae, except stage V (10), 3°C (20) and 30°C (16). A dash means not tested, or too few recorded outcomes.</figcaption>
+      </figure>
+    </section>
 
-  <div class="modal-section">
-    <div class="modal-section-label">M1 — Survival classification</div>
-    <p class="modal-overview">
-      Binary prediction of molt vs. death from treatment temperature, developmental stage, diet, and rearing condition. Compared logistic regression, random forest, histogram gradient boosting, SVM (RBF), kNN, and decision trees with stratified 5-fold CV and a hold-out test set.
-    </p>
-    <p class="modal-overview lobster-note">
-      <strong>Selected model:</strong> Random Forest — highest AUC-ROC (0.899), strong precision (0.925), and stable cross-validation. Treatment temperature dominated feature importance (~74.6% Gini), with developmental stage second (~16.6%).
-    </p>
-    <div class="lobster-figure-grid">
-      <figure class="lobster-figure">
-        <img src="project_popups/assets/lobster/fig-05.png" alt="Stage by temperature survival heatmap" loading="lazy" width="1200" height="675">
-        <figcaption>Figure 1. Stage × temperature heatmap — vulnerability varies by stage.</figcaption>
+    <section>
+      <h3>Cold water slowed them down</h3>
+      <p>At 8°C, stage I larvae took a median of 18.5 days to reach the next stage. At 18°C they took 4 days, and at 26°C just 2.</p>
+      <figure>
+        <table class="lob-days">
+          <thead><tr><th scope="col">Stage</th><th scope="col">8°C</th><th scope="col">18°C</th><th scope="col">26°C</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">I</th><td><span>18.5</span><i style="width:28.9%"></i></td><td><span>4</span><i style="width:6.2%"></i></td><td><span>2</span><i style="width:3.1%"></i></td></tr>
+            <tr><th scope="row">II</th><td><span>29</span><i style="width:45.3%"></i></td><td><span>7</span><i style="width:10.9%"></i></td><td><span>3</span><i style="width:4.7%"></i></td></tr>
+            <tr><th scope="row">III</th><td><span>46</span><i style="width:71.9%"></i></td><td><span>9</span><i style="width:14.1%"></i></td><td><span>6</span><i style="width:9.4%"></i></td></tr>
+            <tr><th scope="row">IV</th><td><span>64</span><i style="width:100.0%"></i></td><td><span>22</span><i style="width:34.4%"></i></td><td><span>22</span><i style="width:34.4%"></i></td></tr>
+          </tbody>
+        </table>
+        <figcaption>Median days until lab-raised larvae molted. Larvae that never molted aren’t counted.</figcaption>
       </figure>
-      <figure class="lobster-figure">
-        <img src="project_popups/assets/lobster/fig-08.png" alt="ROC curves for classifiers" loading="lazy" width="1200" height="675">
-        <figcaption>Figure 2. ROC curves — ensemble methods outperform logistic regression.</figcaption>
-      </figure>
-      <figure class="lobster-figure">
-        <img src="project_popups/assets/lobster/fig-11.png" alt="Random Forest feature importance" loading="lazy" width="1200" height="675">
-        <figcaption>Figure 3. Random Forest feature importance (temperature dominates).</figcaption>
-      </figure>
-    </div>
-  </div>
+      <p>Size after molting depended mostly on stage and origin: wild larvae were about 1.3 mm longer than lab-raised ones at the same stage. Temperature mattered less. Larvae kept at 26°C were about 0.2 mm (4%) shorter than those at 18°C.</p>
+    </section>
 
-  <div class="modal-section">
-    <div class="modal-section-label">M2 — Time to molt (survivors)</div>
-    <p class="modal-overview">
-      Regression on <code>TIME_UNTIL_MOLT</code> for larvae that molted (N=330): linear regression, random forest, gradient boosting, and SVR (RBF). Metrics: RMSE, MAE, R².
-    </p>
-    <table class="lobster-table" aria-label="Time-to-molt regression metrics">
-      <thead>
-        <tr>
-          <th scope="col">Model</th>
-          <th scope="col">RMSE (days)</th>
-          <th scope="col">MAE (days)</th>
-          <th scope="col">R²</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Linear regression</td>
-          <td>13.96</td>
-          <td>8.18</td>
-          <td>0.454</td>
-        </tr>
-        <tr>
-          <td>Random Forest reg.</td>
-          <td>13.35</td>
-          <td>5.68</td>
-          <td>0.501</td>
-        </tr>
-        <tr>
-          <td>Gradient boosting reg.</td>
-          <td>13.30</td>
-          <td>5.67</td>
-          <td>0.504</td>
-        </tr>
-        <tr>
-          <td>SVR (RBF)</td>
-          <td>15.07</td>
-          <td>6.99</td>
-          <td>0.363</td>
-        </tr>
-      </tbody>
-    </table>
-    <p class="modal-overview lobster-note">
-      Best-performing regressor: gradient boosting (lowest MAE, highest R² ≈ 0.50). A large share of variance remains unexplained by the four predictors alone — consistent with batch, genetic, or unmeasured lab factors.
-    </p>
-  </div>
+    <section>
+      <h3>Predictions got worse in a new year</h3>
+      <p>Take one larva that survived and one that died. A random forest that knows the temperature, stage, diet and origin ranks the survivor higher 85% of the time. Trained on one year and tested on the other, it manages about 70%. Guessing would get 50%.</p>
+      <figure>
+        <ul class="lob-bars">
+          <li><span>Both years mixed</span><span class="lob-meter"><i style="width:85.0%"></i></span><b>85%</b></li>
+          <li><span>Trained on 2021, tested on 2022</span><span class="lob-meter"><i style="width:68.4%"></i></span><b>68%</b></li>
+          <li><span>Trained on 2022, tested on 2021</span><span class="lob-meter"><i style="width:71.0%"></i></span><b>71%</b></li>
+        </ul>
+        <figcaption>How often the model ranks a survivor above a larva that died (AUC). The line marks guessing.</figcaption>
+      </figure>
+      <p>One possible reason is that lab-raised larvae did much worse in 2022. At 8°C, 17% survived, compared with 73% in 2021. The scientists saw the drop too and couldn’t identify the cause.</p>
+    </section>
 
-  <div class="modal-section">
-    <div class="modal-section-label">M3 — Survival analysis</div>
-    <p class="modal-overview">
-      Kaplan–Meier curves by treatment temperature with successful molts treated as right-censored (not deaths). Summary rates and median durations by °C below.
-    </p>
-    <table class="lobster-table" aria-label="Survival rates by temperature">
-      <thead>
-        <tr>
-          <th scope="col">°C</th>
-          <th scope="col">N</th>
-          <th scope="col">Survived</th>
-          <th scope="col">Rate</th>
-          <th scope="col">Median duration (days)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>3</td>
-          <td>30</td>
-          <td>3</td>
-          <td>10.0%</td>
-          <td>9</td>
-        </tr>
-        <tr>
-          <td>8</td>
-          <td>143</td>
-          <td>63</td>
-          <td>44.1%</td>
-          <td>30</td>
-        </tr>
-        <tr>
-          <td>18</td>
-          <td>166</td>
-          <td>147</td>
-          <td>88.6%</td>
-          <td>9</td>
-        </tr>
-        <tr>
-          <td>26</td>
-          <td>168</td>
-          <td>117</td>
-          <td>69.6%</td>
-          <td>6</td>
-        </tr>
-        <tr>
-          <td>30</td>
-          <td>36</td>
-          <td>0</td>
-          <td>0.0%</td>
-          <td>1 (to death)</td>
-        </tr>
-      </tbody>
-    </table>
-    <p class="modal-overview lobster-note">
-      Dome-shaped thermal response: peak viability at <strong>18°C</strong>; <strong>30°C</strong> uniformly lethal in these trials; cold stress at <strong>3°C</strong> yields very low molting success.
-    </p>
-    <div class="lobster-figure-grid">
-      <figure class="lobster-figure">
-        <img src="project_popups/assets/lobster/fig-14.png" alt="Kaplan-Meier curves by temperature" loading="lazy" width="1200" height="675">
-        <figcaption>Figure 4. Kaplan–Meier survival by treatment temperature (molts censored).</figcaption>
-      </figure>
-      <figure class="lobster-figure">
-        <img src="project_popups/assets/lobster/fig-15.png" alt="Survival rate and duration visualizations" loading="lazy" width="1200" height="675">
-        <figcaption>Figure 5. Survival rate and duration summaries.</figcaption>
-      </figure>
-    </div>
-  </div>
+    <section>
+      <h3>What this can’t tell us</h3>
+      <ul class="lob-list">
+        <li>Why wild larvae did better. Before the test they lived in cooler, unheated seawater, and in 2022 they ate live plankton. The water may explain some of it. In 2021, when every group ate brine shrimp, all 29 wild larvae survived, compared with 27 of 30 lab larvae raised in that same seawater and 24 of 30 raised at 18°C.</li>
+        <li>How weaker wild larvae would have done. Some may have died at sea before anyone could catch them.</li>
+        <li>The exact best or deadliest temperature. Nothing was tested between 18°C and 26°C, or between 26°C and 30°C.</li>
+      </ul>
+    </section>
 
-  <div class="modal-section">
-    <div class="modal-section-label">M4 — Thermal thresholds and growth</div>
-    <p class="modal-overview">
-      Dose–response view of survival vs. treatment temperature shows an asymmetric inverted-U peaking near 18°C, with a sharp drop between 26°C and 30°C. Among survivors, temperature and carapace length were weakly and non-significantly associated (Pearson <em>r</em> = 0.053, <em>p</em> = 0.351); one-way ANOVA found no significant temperature effect on carapace length (<em>F</em> = 1.390, <em>p</em> = 0.246) — temperature functions more as a survival gate than a size driver in this dataset.
-    </p>
-    <div class="lobster-figure-grid">
-      <figure class="lobster-figure">
-        <img src="project_popups/assets/lobster/fig-04.png" alt="Carapace length vs dry weight" loading="lazy" width="1200" height="675">
-        <figcaption>Figure 6. Carapace length vs. dry weight (allometric relationship; <em>r</em> ≈ 0.88).</figcaption>
-      </figure>
-      <figure class="lobster-figure">
-        <img src="project_popups/assets/lobster/fig-16.png" alt="Dose-response survival vs temperature" loading="lazy" width="1200" height="675">
-        <figcaption>Figure 7. Dose–response — inverted-U with sharp high-temperature collapse.</figcaption>
-      </figure>
-      <figure class="lobster-figure">
-        <img src="project_popups/assets/lobster/fig-17.png" alt="Growth outcomes by temperature" loading="lazy" width="1200" height="675">
-        <figcaption>Figure 8. Growth outcomes — weak temperature effect on size among survivors.</figcaption>
-      </figure>
-    </div>
-  </div>
-
-  <div class="modal-section">
-    <div class="modal-section-label">Interpretation</div>
-    <ul class="detail-list">
-      <li>Temperature is the primary survival driver.</li>
-      <li>Thermal extremes are asymmetric: acute high-temperature mortality vs. gradual cold stress.</li>
-      <li>Among survivors, carapace length did not differ significantly across temperatures (ANOVA <em>p</em> = 0.246) — temperature acts more as a viability filter than a size optimizer in this dataset.</li>
-    </ul>
-  </div>
-
-  <div class="modal-section">
-    <div class="modal-section-label">References</div>
-    <ul class="detail-list lobster-refs">
-      <li>Annis, E. R., Frederich, M., &amp; Rasher, D. B. (2025). BCO-DMO dataset. <a href="https://doi.org/10.26008/1912/bco-dmo.939825.1" target="_blank" rel="noopener noreferrer">doi:10.26008/1912/bco-dmo.939825.1</a></li>
-      <li>Annis, E. R., et al. (2025). Laboratory-reared lobster larvae yield inaccurate estimates of thermal tolerance. <em>Global Change Biology</em>. <a href="https://doi.org/10.1111/gcb.70154" target="_blank" rel="noopener noreferrer">doi:10.1111/gcb.70154</a></li>
-      <li>Pershing, A. J., et al. (2015). Gulf of Maine cod and rapid warming. <em>Science</em>. <a href="https://doi.org/10.1126/science.aac9819" target="_blank" rel="noopener noreferrer">doi:10.1126/science.aac9819</a></li>
-    </ul>
+    <footer class="lob-foot">
+      <details>
+        <summary>How the numbers were made</summary>
+        <ul>
+          <li>The public file has 616 larvae. This page leaves out 30 that lived in unheated seawater with no set temperature. Of the 27 with a known outcome, 26 survived.</li>
+          <li>The charts of lab-raised larvae cover those raised at 18°C. They leave out the 30 raised in unheated seawater.</li>
+          <li>“Survived” means the larva molted to the next stage or was still alive when the trial ended. 18 larvae survived without molting. Another 17 have no recorded outcome and aren’t counted.</li>
+          <li>The 95% intervals use the Wilson method. Comparing larvae from the same year and temperature, the wild advantage is far beyond chance (Cochran–Mantel–Haenszel test, p &lt; 0.001).</li>
+          <li>Size differences come from a linear regression on 308 measured larvae that accounts for stage, origin and year.</li>
+          <li>Model scores average 10 rounds of 5-fold cross-validation. Logistic regression scored 83% with a separate effect for each temperature, and 61% with a straight-line effect.</li>
+          <li>The data file lists the coldest tank as 3°C. The paper gives 3.5°C.</li>
+          <li><a href="https://github.com/zehaog2/zehaog2.github.io/tree/main/analysis/lobster" target="_blank" rel="noopener noreferrer">Code and full results</a></li>
+        </ul>
+      </details>
+      <p>Data: <a href="https://doi.org/10.26008/1912/bco-dmo.939825.1" target="_blank" rel="noopener noreferrer">BCO-DMO dataset 939825</a> (CC BY 4.0). Paper: <a href="https://doi.org/10.1111/gcb.70154" target="_blank" rel="noopener noreferrer">Annis et al. 2025, Global Change Biology</a>.</p>
+      <p>Collaboration with Palak Tanwar.</p>
+    </footer>
   </div>
 </div>

@@ -532,17 +532,6 @@
     min-height: 56px;
   }
 
-  .modal-header--lobster {
-    position: relative;
-    text-align: center;
-    padding-left: 52px;
-    padding-right: 52px;
-  }
-
-  .modal-header--lobster .modal-title {
-    margin-bottom: 0;
-  }
-
   .modal-close {
     position: absolute;
     top: 24px;
@@ -715,113 +704,78 @@
     .uhi-track { --zero: 48%; display: block; }
   }
 
-  /* Lobster larvae case study */
-  .lobster-popup .modal-section-label {
-    font-size: 11px;
+  /* Lobster popup */
+  .lobster-popup .lob-col { max-width: 640px; margin: 0 auto; color: var(--text-soft); font-size: 15px; line-height: 1.65; --wild: #b3401f; --lab: #2f6f9f; }
+  .lobster-popup .lob-lead { font-size: 20px; line-height: 1.45; color: var(--text); text-wrap: pretty; margin-bottom: 12px; }
+  .lobster-popup .lob-meta { font-size: 13px; }
+  .lobster-popup section { margin-top: 40px; }
+  .lobster-popup h3 { font-family: var(--font-display); font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--text); margin-bottom: 8px; text-wrap: balance; }
+  .lobster-popup section p + p { margin-top: 12px; }
+  .lobster-popup a { color: inherit; text-underline-offset: 2px; }
+  .lobster-popup a:focus-visible, .lobster-popup summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .lobster-popup figure { margin: 18px 0 16px; }
+  .lobster-popup figcaption { font-size: 13px; line-height: 1.5; margin-top: 10px; }
+  .lobster-popup .lob-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* Wild vs. lab: a dot for the share that survived, a bar for its 95% interval */
+  .lobster-popup .lob-vs { list-style: none; --deg: 52px; --who: 34px; --val: 90px; --gap: 10px; }
+  .lobster-popup:lang(zh) .lob-vs, .lobster-popup:lang(zh) .lob-axis { --who: 44px; }
+  .lobster-popup .lob-vs li { position: relative; padding: 7px 0 7px var(--deg); border-top: 1px solid var(--border); }
+  .lobster-popup .lob-deg { position: absolute; left: 0; top: 7px; line-height: 48px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+  .lobster-popup .lob-row { display: grid; grid-template-columns: var(--who) minmax(0, 1fr) var(--val); gap: var(--gap); align-items: center; height: 24px; font-size: 13px; line-height: 1; color: var(--tone); }
+  .lobster-popup .lob-wild { --tone: var(--wild); }
+  .lobster-popup .lob-lab { --tone: var(--lab); }
+  .lobster-popup .lob-track { height: 4px; border-radius: 2px; background: var(--border); padding: 0 6px; }
+  .lobster-popup .lob-scale { position: relative; display: block; height: 4px; }
+  .lobster-popup .lob-ci { position: absolute; top: -2px; height: 8px; border-radius: 4px; background: var(--tone); opacity: 0.32; }
+  .lobster-popup .lob-dot { position: absolute; top: -4px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--tone); }
+  .lobster-popup .lob-lab .lob-dot { background: var(--surface); border: 3px solid var(--tone); }
+  .lobster-popup .lob-val { color: var(--text-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lobster-popup .lob-val b { display: inline-block; min-width: 45px; font-weight: 600; color: var(--text); }
+  .lobster-popup .lob-axis { --deg: 52px; --who: 34px; --val: 90px; --gap: 10px; display: flex; justify-content: space-between; margin-left: calc(var(--deg) + var(--who) + var(--gap)); margin-right: calc(var(--val) + var(--gap)); padding-top: 6px; border-top: 0; font-size: 12px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .lobster-popup .lob-axis span { width: 12px; display: flex; justify-content: center; }
+
+  .lobster-popup table { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--text); }
+  .lobster-popup thead th { font-size: 13px; font-weight: 500; color: var(--text-soft); padding: 2px 0 4px; }
+  .lobster-popup th:first-child { text-align: left; width: 58px; }
+  .lobster-popup tbody th { font-weight: 600; }
+  .lobster-popup .lob-heat td { height: 38px; text-align: center; border-radius: 3px; }
+  .lobster-popup .lob-on-dark { color: #fff; }
+  .lobster-popup .lob-none { color: var(--muted); }
+  .lobster-popup .lob-days { border-spacing: 12px 8px; margin-inline: -12px; width: calc(100% + 24px); }
+  .lobster-popup .lob-days thead th:not(:first-child) { text-align: left; }
+  .lobster-popup .lob-days td { vertical-align: bottom; line-height: 1.4; }
+  .lobster-popup .lob-days i { display: block; height: 6px; margin-top: 3px; border-radius: 2px; background: var(--lab); }
+
+  .lobster-popup .lob-bars { list-style: none; display: grid; gap: 8px; }
+  .lobster-popup .lob-bars li { display: grid; grid-template-columns: 224px minmax(0, 1fr) 40px; gap: 4px 12px; align-items: center; font-size: 14px; line-height: 1.35; color: var(--text); font-variant-numeric: tabular-nums; }
+  .lobster-popup .lob-bars b { font-weight: 600; }
+  .lobster-popup .lob-meter { position: relative; height: 16px; border-radius: 2px; background: var(--border); }
+  .lobster-popup .lob-meter i { display: block; height: 100%; border-radius: 2px; background: var(--lab); }
+  .lobster-popup .lob-meter::after { content: ''; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--text); }
+
+  .lobster-popup .lob-list { padding-left: 18px; display: grid; gap: 8px; }
+  .lobster-popup .lob-foot { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; line-height: 1.6; display: grid; gap: 10px; }
+  .lobster-popup .lob-foot summary { cursor: pointer; color: var(--text); width: fit-content; }
+  .lobster-popup .lob-foot ul { margin: 8px 0 0 18px; display: grid; gap: 6px; }
+
+  @media (max-width: 520px) {
+    .lobster-popup .lob-lead { font-size: 18px; }
+    .lobster-popup .lob-vs, .lobster-popup .lob-axis { --deg: 0px; --who: 28px; --val: 76px; --gap: 7px; }
+    .lobster-popup:lang(zh) .lob-vs, .lobster-popup:lang(zh) .lob-axis { --who: 39px; }
+    .lobster-popup .lob-deg { position: static; display: block; line-height: 1.5; }
+    .lobster-popup .lob-val { font-size: 12px; }
+    .lobster-popup .lob-val b { min-width: 38px; }
+    .lobster-popup .lob-heat { border-spacing: 2px; font-size: 12px; }
+    .lobster-popup .lob-heat thead th { font-size: 12px; }
+    .lobster-popup .lob-heat th:first-child { width: 36px; }
+    .lobster-popup:lang(zh) .lob-heat th:first-child { width: 38px; }
+    .lobster-popup .lob-days th:first-child { width: 44px; }
+    .lobster-popup .lob-bars { gap: 14px; }
+    .lobster-popup .lob-bars li { grid-template-columns: minmax(0, 1fr) 40px; }
+    .lobster-popup .lob-bars li > span:first-child { grid-column: 1 / -1; }
   }
 
-  .lobster-popup .modal-overview {
-    font-size: 15px;
-  }
-
-  .lobster-popup .lobster-credit {
-    font-size: 13px;
-    color: var(--muted);
-    font-style: italic;
-  }
-
-  .lobster-popup .lobster-note {
-    font-size: 14px;
-    margin-top: 10px;
-  }
-
-  .lobster-popup .detail-list li {
-    font-size: 14px;
-  }
-
-  .lobster-popup .detail-list li::before {
-    font-size: 11px;
-    top: 3px;
-  }
-
-  .lobster-popup .metric-value {
-    font-size: 24px;
-  }
-
-  .lobster-popup .metric-label {
-    font-size: 11px;
-  }
-
-  .lobster-popup .lobster-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12px;
-    margin-top: 8px;
-  }
-
-  .lobster-popup .lobster-table th,
-  .lobster-popup .lobster-table td {
-    border: 1px solid var(--border);
-    padding: 8px 10px;
-    text-align: left;
-  }
-
-  .lobster-popup .lobster-table tbody tr:last-child td {
-    border-bottom: 1px solid var(--border);
-  }
-
-  .lobster-popup .lobster-table th {
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-weight: 600;
-    font-size: 11px;
-    background: color-mix(in srgb, var(--accent) 8%, transparent);
-  }
-
-  .lobster-popup .lobster-table td:not(:first-child) {
-    font-variant-numeric: tabular-nums;
-  }
-
-  .lobster-popup .lobster-figure-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-top: 8px;
-  }
-
-  .lobster-popup .lobster-figure {
-    margin: 0;
-    min-width: 0;
-  }
-
-  .lobster-popup .lobster-figure img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 4px;
-    border: 1px solid var(--border);
-    background: rgba(var(--shadow-rgb), 0.06);
-  }
-
-  .lobster-popup .lobster-figure figcaption {
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 8px;
-    line-height: 1.5;
-  }
-
-  .lobster-popup code {
-    font-size: 0.9em;
-    padding: 2px 6px;
-    border-radius: 4px;
-    background: rgba(var(--shadow-rgb), 0.06);
-    border: 1px solid var(--border);
-  }
-
-  .lobster-popup .lobster-refs a {
-    color: var(--accent);
-  }
 
   /* Coffee popup */
   .coffee-popup .cf-col { max-width: 640px; margin: 0 auto; color: var(--text-soft); font-size: 15px; line-height: 1.65; }
@@ -850,7 +804,7 @@
   .coffee-popup .cf-credit { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; }
 
   @media (max-width: 520px) {
-    .modal-header:not(.modal-header--lobster) .modal-title { padding-right: 52px; }
+    .modal-header .modal-title { padding-right: 52px; }
     .coffee-popup .cf-lead { font-size: 18px; }
     .coffee-popup svg text { font-size: 26px; }
     .coffee-popup .cf-words { --cf-pad: 38px; }
@@ -1063,16 +1017,6 @@
   }
 
   @media (max-width: 720px) {
-    .lobster-popup .lobster-figure-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .lobster-popup .lobster-table {
-      display: block;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
     .met-popup .met-stage-flow {
       grid-template-columns: 1fr;
       gap: 4px;
@@ -1429,6 +1373,6 @@
 ></script>
 <script src="js/i18n.js?v=3" defer></script>
 <script src="js/visits.js?v=1" data-path="/" data-title="Home" defer></script>
-<script src="js/projects.js?v=56" defer></script>
+<script src="js/projects.js?v=57" defer></script>
 </body>
 </html>

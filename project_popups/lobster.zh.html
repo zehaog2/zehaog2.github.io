@@ -1,218 +1,116 @@
 <div class="project-popup-content lobster-popup">
-  <div class="modal-section">
-    <div class="modal-section-label">概览</div>
-    <p class="modal-overview">
-      本案例研究以缅因湾(Boothbay,2021–2022)的公开实验数据,刻画水温如何影响美洲龙虾(<em>Homarus americanus</em>)幼体从 stage I 到 stage V 的<strong>存活</strong>、<strong>生长</strong>与<strong>发育时序</strong>。缅因湾持续升温的背景下,量化最脆弱早期生活阶段的热阈值与非线性响应具有现实意义。
-    </p>
-    <p class="modal-overview lobster-credit">
-      与 Palak Tanwar 共同完成
-    </p>
-  </div>
+  <div class="lob-col">
+    <p class="lob-lead">无论水温偏冷还是偏热，野外捕获的龙虾幼体都比实验室培育的更容易存活。在最冷的一组，65% 的野生幼体活了下来，实验室幼体则全部死亡。</p>
+    <p class="lob-meta">586 只缅因湾龙虾幼体，测试于 2021 和 2022 年。本页重新分析了海洋科学家 Eric Annis、Markus Frederich 和 Douglas Rasher 的公开数据。</p>
 
-  <div class="modal-section">
-    <div class="modal-section-label">关键结果</div>
-    <div class="metrics">
-      <div class="metric">
-        <div class="metric-value">88.6%</div>
-        <div class="metric-label">18°C 下存活峰值</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value">0.899</div>
-        <div class="metric-label">最佳 AUC-ROC (Random Forest)</div>
-      </div>
-      <div class="metric">
-        <div class="metric-value">74.6%</div>
-        <div class="metric-label">温度的 Gini 重要度</div>
-      </div>
-    </div>
-  </div>
+    <section>
+      <h3>野生与实验室，逐个水温对比</h3>
+      <p>每只幼体一直待在同一水温里，直到蜕壳、死亡或实验结束。图中是第四期幼体，它们快要沉到海底生活了，也只有这一期同时测试了两组幼体。</p>
+      <figure>
+        <ul class="lob-vs">
+          <li><span class="lob-deg">3°C</span>
+            <span class="lob-row lob-wild"><span class="lob-who">野生</span><span class="lob-track"><span class="lob-scale"><i class="lob-ci" style="left:43.3%;width:38.6%"></i><i class="lob-dot" style="left:65.0%"></i></span></span><span class="lob-val"><b>65%</b> 13/20</span></span>
+            <span class="lob-row lob-lab"><span class="lob-who">实验室</span><span class="lob-track"><span class="lob-scale"><i class="lob-ci" style="left:0.0%;width:16.1%"></i><i class="lob-dot" style="left:0.0%"></i></span></span><span class="lob-val"><b>0%</b> 0/20</span></span>
+          </li>
+          <li><span class="lob-deg">8°C</span>
+            <span class="lob-row lob-wild"><span class="lob-who">野生</span><span class="lob-track"><span class="lob-scale"><i class="lob-ci" style="left:48.8%;width:32.0%"></i><i class="lob-dot" style="left:66.7%"></i></span></span><span class="lob-val"><b>67%</b> 20/30</span></span>
+            <span class="lob-row lob-lab"><span class="lob-who">实验室</span><span class="lob-track"><span class="lob-scale"><i class="lob-ci" style="left:26.5%;width:34.4%"></i><i class="lob-dot" style="left:42.9%"></i></span></span><span class="lob-val"><b>43%</b> 12/28</span></span>
+          </li>
+          <li><span class="lob-deg">18°C</span>
+            <span class="lob-row lob-wild"><span class="lob-who">野生</span><span class="lob-track"><span class="lob-scale"><i class="lob-ci" style="left:87.5%;width:12.5%"></i><i class="lob-dot" style="left:100.0%"></i></span></span><span class="lob-val"><b>100%</b> 27/27</span></span>
+            <span class="lob-row lob-lab"><span class="lob-who">实验室</span><span class="lob-track"><span class="lob-scale"><i class="lob-ci" style="left:66.4%;width:26.3%"></i><i class="lob-dot" style="left:83.3%"></i></span></span><span class="lob-val"><b>83%</b> 25/30</span></span>
+          </li>
+          <li><span class="lob-deg">26°C</span>
+            <span class="lob-row lob-wild"><span class="lob-who">野生</span><span class="lob-track"><span class="lob-scale"><i class="lob-ci" style="left:82.3%;width:17.1%"></i><i class="lob-dot" style="left:96.4%"></i></span></span><span class="lob-val"><b>96%</b> 27/28</span></span>
+            <span class="lob-row lob-lab"><span class="lob-who">实验室</span><span class="lob-track"><span class="lob-scale"><i class="lob-ci" style="left:52.1%;width:31.2%"></i><i class="lob-dot" style="left:70.0%"></i></span></span><span class="lob-val"><b>70%</b> 21/30</span></span>
+          </li>
+          <li><span class="lob-deg">30°C</span>
+            <span class="lob-row lob-wild"><span class="lob-who">野生</span><span class="lob-track"><span class="lob-scale"><i class="lob-ci" style="left:0.0%;width:16.1%"></i><i class="lob-dot" style="left:0.0%"></i></span></span><span class="lob-val"><b>0%</b> 0/20</span></span>
+            <span class="lob-row lob-lab"><span class="lob-who">实验室</span><span class="lob-track"><span class="lob-scale"><i class="lob-ci" style="left:0.0%;width:19.4%"></i><i class="lob-dot" style="left:0.0%"></i></span></span><span class="lob-val"><b>0%</b> 0/16</span></span>
+          </li>
+        </ul>
+        <div class="lob-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+        <figcaption>存活比例，以及存活数/总数。横条是 95% 置信区间。实验室幼体在 18°C 下长大，喂的是卤虫。</figcaption>
+      </figure>
+      <p>每组数量不多，单看 8°C 和 18°C，差距可能只是巧合。但两年里，除了 30°C，野生幼体在每个水温下都更好。在 30°C，两组幼体八天内全部死亡。</p>
+      <p>在 3°C，有十只野生幼体过了五个月仍然活着，只是一直没有蜕壳；实验室幼体在 20 天内全部死亡。做这项实验的科学家在 2025 年也<a href="https://doi.org/10.1111/gcb.70154" target="_blank" rel="noopener noreferrer">报告了同样的差距</a>。</p>
+    </section>
 
-  <div class="modal-section">
-    <div class="modal-section-label">数据</div>
-    <p class="modal-overview">
-      数据来源:Annis、Frederich &amp; Rasher (2025),BCO-DMO 数据集 939825 —— 幼体在 18°C 适应后,转入处理温度直至蜕皮或死亡;包含野外捕获的 stage IV。对存活个体记录甲壳长度(ImageJ)与干重(60°C, 24 h),适用时一并记录。
-    </p>
-    <p class="modal-overview">
-      <a href="https://www.bco-dmo.org/dataset/939825#data-files" target="_blank" rel="noopener noreferrer">BCO-DMO 数据集 939825(数据文件)</a>
-      ·
-      <a href="https://doi.org/10.26008/1912/bco-dmo.939825.1" target="_blank" rel="noopener noreferrer">doi:10.26008/1912/bco-dmo.939825.1</a>
-    </p>
-  </div>
+    <section>
+      <h3>实验室幼体通常在 18°C 存活率最高</h3>
+      <p>最小的幼体最怕热：第一期在 26°C 只有 30% 存活，在 18°C 有 90%。第二期和第五期在 26°C 略好一些，但差距很小，可能只是巧合。</p>
+      <figure>
+        <table class="lob-heat">
+          <thead><tr><th scope="col">阶段</th><th scope="col">3°C</th><th scope="col">8°C</th><th scope="col">18°C</th><th scope="col">26°C</th><th scope="col">30°C</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">第一期</th><td class="lob-none"><span aria-hidden="true">–</span><span class="lob-sr">无结果</span></td><td style="background:#a4c5bc">40%</td><td class="lob-on-dark" style="background:#346b8c">90%</td><td style="background:#b9cdbc">30%</td><td class="lob-none"><span aria-hidden="true">–</span><span class="lob-sr">无结果</span></td></tr>
+            <tr><th scope="row">第二期</th><td class="lob-none"><span aria-hidden="true">–</span><span class="lob-sr">无结果</span></td><td style="background:#b9cdbc">30%</td><td style="background:#5a8da0">73%</td><td class="lob-on-dark" style="background:#3b7290">87%</td><td class="lob-none"><span aria-hidden="true">–</span><span class="lob-sr">无结果</span></td></tr>
+            <tr><th scope="row">第三期</th><td class="lob-none"><span aria-hidden="true">–</span><span class="lob-sr">无结果</span></td><td style="background:#b7cdbc">31%</td><td class="lob-on-dark" style="background:#2c6588">93%</td><td style="background:#96c0bc">47%</td><td class="lob-none"><span aria-hidden="true">–</span><span class="lob-sr">无结果</span></td></tr>
+            <tr><th scope="row">第四期</th><td style="background:#f7e6bd">0%</td><td style="background:#9ec3bc">43%</td><td class="lob-on-dark" style="background:#437994">83%</td><td style="background:#6194a4">70%</td><td style="background:#f7e6bd">0%</td></tr>
+            <tr><th scope="row">第五期</th><td class="lob-none"><span aria-hidden="true">–</span><span class="lob-sr">无结果</span></td><td class="lob-none"><span aria-hidden="true">–</span><span class="lob-sr">无结果</span></td><td class="lob-on-dark" style="background:#346b8c">90%</td><td class="lob-on-dark" style="background:#1d5780">100%</td><td class="lob-none"><span aria-hidden="true">–</span><span class="lob-sr">无结果</span></td></tr>
+          </tbody>
+        </table>
+        <figcaption>实验室幼体的存活率。每格有 28 到 30 只幼体；第五期每格 10 只，3°C 为 20 只，30°C 为 16 只。短横表示没有测试，或有记录的结果太少。</figcaption>
+      </figure>
+    </section>
 
-  <div class="modal-section">
-    <div class="modal-section-label">M1 — 存活分类</div>
-    <p class="modal-overview">
-      以处理温度、发育阶段、饵料与培育条件为输入,对蜕皮 vs. 死亡进行二分类。对比 Logistic Regression、Random Forest、Histogram Gradient Boosting、SVM (RBF)、kNN 与决策树,采用分层 5 折交叉验证与独立测试集。
-    </p>
-    <p class="modal-overview lobster-note">
-      <strong>选择模型:</strong> Random Forest —— AUC-ROC 最高 (0.899),精确率较强 (0.925),交叉验证表现稳定。处理温度的特征重要度居首(Gini 约 74.6%),发育阶段次之(约 16.6%)。
-    </p>
-    <div class="lobster-figure-grid">
-      <figure class="lobster-figure">
-        <img src="project_popups/assets/lobster/fig-05.png" alt="按发育阶段与温度的存活热力图" loading="lazy" width="1200" height="675">
-        <figcaption>图 1. 阶段 × 温度 热力图 —— 各阶段的脆弱性差异显著。</figcaption>
+    <section>
+      <h3>水越冷，发育越慢</h3>
+      <p>在 8°C，第一期幼体要 18.5 天（中位数）才进入下一期；在 18°C 要 4 天，在 26°C 只要 2 天。</p>
+      <figure>
+        <table class="lob-days">
+          <thead><tr><th scope="col">阶段</th><th scope="col">8°C</th><th scope="col">18°C</th><th scope="col">26°C</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">第一期</th><td><span>18.5</span><i style="width:28.9%"></i></td><td><span>4</span><i style="width:6.2%"></i></td><td><span>2</span><i style="width:3.1%"></i></td></tr>
+            <tr><th scope="row">第二期</th><td><span>29</span><i style="width:45.3%"></i></td><td><span>7</span><i style="width:10.9%"></i></td><td><span>3</span><i style="width:4.7%"></i></td></tr>
+            <tr><th scope="row">第三期</th><td><span>46</span><i style="width:71.9%"></i></td><td><span>9</span><i style="width:14.1%"></i></td><td><span>6</span><i style="width:9.4%"></i></td></tr>
+            <tr><th scope="row">第四期</th><td><span>64</span><i style="width:100.0%"></i></td><td><span>22</span><i style="width:34.4%"></i></td><td><span>22</span><i style="width:34.4%"></i></td></tr>
+          </tbody>
+        </table>
+        <figcaption>实验室幼体蜕壳所需天数的中位数，不包括一直没有蜕壳的幼体。</figcaption>
       </figure>
-      <figure class="lobster-figure">
-        <img src="project_popups/assets/lobster/fig-08.png" alt="各分类器的 ROC 曲线" loading="lazy" width="1200" height="675">
-        <figcaption>图 2. ROC 曲线 —— 集成方法优于 Logistic Regression。</figcaption>
-      </figure>
-      <figure class="lobster-figure">
-        <img src="project_popups/assets/lobster/fig-11.png" alt="Random Forest 特征重要度" loading="lazy" width="1200" height="675">
-        <figcaption>图 3. Random Forest 特征重要度(温度占主导)。</figcaption>
-      </figure>
-    </div>
-  </div>
+      <p>蜕壳后的大小主要取决于发育阶段和来源：同一阶段，野生幼体比实验室幼体长约 1.3 毫米。水温的影响较小，26°C 的幼体比 18°C 的短约 0.2 毫米（4%）。</p>
+    </section>
 
-  <div class="modal-section">
-    <div class="modal-section-label">M2 — 蜕皮所需时间(存活个体)</div>
-    <p class="modal-overview">
-      对蜕皮个体(N = 330)的 <code>TIME_UNTIL_MOLT</code> 进行回归:Linear Regression、Random Forest、Gradient Boosting 与 SVR (RBF)。指标:RMSE、MAE、R²。
-    </p>
-    <table class="lobster-table" aria-label="蜕皮所需时间的回归指标">
-      <thead>
-        <tr>
-          <th scope="col">模型</th>
-          <th scope="col">RMSE(天)</th>
-          <th scope="col">MAE(天)</th>
-          <th scope="col">R²</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Linear Regression</td>
-          <td>13.96</td>
-          <td>8.18</td>
-          <td>0.454</td>
-        </tr>
-        <tr>
-          <td>Random Forest Reg.</td>
-          <td>13.35</td>
-          <td>5.68</td>
-          <td>0.501</td>
-        </tr>
-        <tr>
-          <td>Gradient Boosting Reg.</td>
-          <td>13.30</td>
-          <td>5.67</td>
-          <td>0.504</td>
-        </tr>
-        <tr>
-          <td>SVR (RBF)</td>
-          <td>15.07</td>
-          <td>6.99</td>
-          <td>0.363</td>
-        </tr>
-      </tbody>
-    </table>
-    <p class="modal-overview lobster-note">
-      表现最好的回归模型:Gradient Boosting(MAE 最低,R² 最高 ≈ 0.50)。仅靠这四个预测变量仍有相当一部分方差未被解释,与批次、遗传或未测量的实验室因素一致。
-    </p>
-  </div>
+    <section>
+      <h3>换一年，预测就没那么准了</h3>
+      <p>随机取一只存活的和一只死亡的幼体。随机森林模型根据水温、阶段、食物和来源打分，有 85% 的机会给存活的那只更高分。用一年的数据训练、再用另一年检验，只有 70% 左右。随机猜测是 50%。</p>
+      <figure>
+        <ul class="lob-bars">
+          <li><span>两年数据混合</span><span class="lob-meter"><i style="width:85.0%"></i></span><b>85%</b></li>
+          <li><span>用 2021 年训练，2022 年检验</span><span class="lob-meter"><i style="width:68.4%"></i></span><b>68%</b></li>
+          <li><span>用 2022 年训练，2021 年检验</span><span class="lob-meter"><i style="width:71.0%"></i></span><b>71%</b></li>
+        </ul>
+        <figcaption>模型给存活幼体的评分高于死亡幼体的概率（AUC）。竖线表示随机猜测的水平。</figcaption>
+      </figure>
+      <p>一个可能的原因是，2022 年实验室幼体的状况差得多：在 8°C，存活率从 2021 年的 73% 降到 17%。做实验的科学家也发现了这一点，但没能找出原因。</p>
+    </section>
 
-  <div class="modal-section">
-    <div class="modal-section-label">M3 — 生存分析</div>
-    <p class="modal-overview">
-      按处理温度绘制 Kaplan–Meier 曲线,把成功蜕皮当作右删失(而非死亡)处理。下表给出按 °C 汇总的存活率与持续时间中位数。
-    </p>
-    <table class="lobster-table" aria-label="不同温度下的存活率">
-      <thead>
-        <tr>
-          <th scope="col">°C</th>
-          <th scope="col">N</th>
-          <th scope="col">存活</th>
-          <th scope="col">存活率</th>
-          <th scope="col">持续时间中位数(天)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>3</td>
-          <td>30</td>
-          <td>3</td>
-          <td>10.0%</td>
-          <td>9</td>
-        </tr>
-        <tr>
-          <td>8</td>
-          <td>143</td>
-          <td>63</td>
-          <td>44.1%</td>
-          <td>30</td>
-        </tr>
-        <tr>
-          <td>18</td>
-          <td>166</td>
-          <td>147</td>
-          <td>88.6%</td>
-          <td>9</td>
-        </tr>
-        <tr>
-          <td>26</td>
-          <td>168</td>
-          <td>117</td>
-          <td>69.6%</td>
-          <td>6</td>
-        </tr>
-        <tr>
-          <td>30</td>
-          <td>36</td>
-          <td>0</td>
-          <td>0.0%</td>
-          <td>1(至死亡)</td>
-        </tr>
-      </tbody>
-    </table>
-    <p class="modal-overview lobster-note">
-      呈穹顶状的热响应:在 <strong>18°C</strong> 达到峰值;<strong>30°C</strong> 在本实验中全部致死;<strong>3°C</strong> 的冷胁迫下蜕皮成功率极低。
-    </p>
-    <div class="lobster-figure-grid">
-      <figure class="lobster-figure">
-        <img src="project_popups/assets/lobster/fig-14.png" alt="按温度分组的 Kaplan-Meier 曲线" loading="lazy" width="1200" height="675">
-        <figcaption>图 4. 按处理温度的 Kaplan–Meier 生存曲线(蜕皮按删失处理)。</figcaption>
-      </figure>
-      <figure class="lobster-figure">
-        <img src="project_popups/assets/lobster/fig-15.png" alt="存活率与持续时间汇总图" loading="lazy" width="1200" height="675">
-        <figcaption>图 5. 存活率与持续时间汇总。</figcaption>
-      </figure>
-    </div>
-  </div>
+    <section>
+      <h3>这些数据回答不了的问题</h3>
+      <ul class="lob-list">
+        <li>野生幼体为什么更好。测试前，它们生活在温度更低、没有加热的海水里，2022 年吃的还是活的浮游动物。海水可能是部分原因。2021 年各组都吃卤虫，29 只野生幼体全部存活；用同样海水培育的实验室幼体 30 只活了 27 只，在 18°C 下培育的 30 只活了 24 只。</li>
+        <li>较弱的野生幼体会怎样。有些可能在被捕获之前就已经死在海里。</li>
+        <li>最适合或最致命的准确水温。18°C 到 26°C 之间、26°C 到 30°C 之间都没有测试。</li>
+      </ul>
+    </section>
 
-  <div class="modal-section">
-    <div class="modal-section-label">M4 — 热阈值与生长</div>
-    <p class="modal-overview">
-      存活率与处理温度的剂量–反应曲线呈不对称的倒 U 形,峰值约在 18°C,从 26°C 到 30°C 出现陡降。在存活个体中,温度与甲壳长度的相关性较弱且不显著(Pearson <em>r</em> = 0.053,<em>p</em> = 0.351);单因素 ANOVA 也未发现温度对甲壳长度的显著效应(<em>F</em> = 1.390,<em>p</em> = 0.246)—— 在该数据集中,温度更像存活的"门控",而非个体大小的驱动因子。
-    </p>
-    <div class="lobster-figure-grid">
-      <figure class="lobster-figure">
-        <img src="project_popups/assets/lobster/fig-04.png" alt="甲壳长度与干重关系" loading="lazy" width="1200" height="675">
-        <figcaption>图 6. 甲壳长度与干重(异速生长关系;<em>r</em> ≈ 0.88)。</figcaption>
-      </figure>
-      <figure class="lobster-figure">
-        <img src="project_popups/assets/lobster/fig-16.png" alt="温度的剂量-反应曲线" loading="lazy" width="1200" height="675">
-        <figcaption>图 7. 剂量–反应 —— 倒 U 形,高温端骤降明显。</figcaption>
-      </figure>
-      <figure class="lobster-figure">
-        <img src="project_popups/assets/lobster/fig-17.png" alt="不同温度下的生长结果" loading="lazy" width="1200" height="675">
-        <figcaption>图 8. 生长结果 —— 存活个体内,温度对体型的影响较弱。</figcaption>
-      </figure>
-    </div>
-  </div>
-
-  <div class="modal-section">
-    <div class="modal-section-label">解读</div>
-    <ul class="detail-list">
-      <li>温度是存活的主要驱动因子。</li>
-      <li>热极端的影响是不对称的:高温下出现急性死亡,低温则表现为渐进性的冷胁迫。</li>
-      <li>在存活个体中,甲壳长度在不同温度下并无显著差异(ANOVA <em>p</em> = 0.246)—— 在本数据集中,温度更像是可存活性的过滤器,而非体型的优化器。</li>
-    </ul>
-  </div>
-
-  <div class="modal-section">
-    <div class="modal-section-label">参考文献</div>
-    <ul class="detail-list lobster-refs">
-      <li>Annis, E. R., Frederich, M., &amp; Rasher, D. B. (2025). BCO-DMO dataset. <a href="https://doi.org/10.26008/1912/bco-dmo.939825.1" target="_blank" rel="noopener noreferrer">doi:10.26008/1912/bco-dmo.939825.1</a></li>
-      <li>Annis, E. R., et al. (2025). Laboratory-reared lobster larvae yield inaccurate estimates of thermal tolerance. <em>Global Change Biology</em>. <a href="https://doi.org/10.1111/gcb.70154" target="_blank" rel="noopener noreferrer">doi:10.1111/gcb.70154</a></li>
-      <li>Pershing, A. J., et al. (2015). Gulf of Maine cod and rapid warming. <em>Science</em>. <a href="https://doi.org/10.1126/science.aac9819" target="_blank" rel="noopener noreferrer">doi:10.1126/science.aac9819</a></li>
-    </ul>
+    <footer class="lob-foot">
+      <details>
+        <summary>这些数字是怎么算出来的</summary>
+        <ul>
+          <li>公开数据共有 616 只幼体。其中 30 只养在没有固定温度的自然海水里，本页没有计入；这些幼体中有 27 只结果明确，26 只存活。</li>
+          <li>图中的实验室幼体都是在 18°C 下培育的，不包括用没有加热的海水培育的 30 只。</li>
+          <li>“存活”指蜕壳进入下一期，或实验结束时仍然活着。有 18 只没有蜕壳但活了下来。另有 17 只没有结果记录，不计入。</li>
+          <li>95% 置信区间用 Wilson 方法计算。在同一年、同一水温下比较，野生幼体的优势远远超出巧合（Cochran–Mantel–Haenszel 检验，p &lt; 0.001）。</li>
+          <li>大小差异来自对 308 只有测量数据的幼体做的线性回归，已考虑阶段、来源和年份。</li>
+          <li>模型得分是 10 轮五折交叉验证的平均值。逻辑回归为每个水温单独估计影响时得 83%，只用一条直线时得 61%。</li>
+          <li>数据文件把最冷的一组记为 3°C，论文写的是 3.5°C。</li>
+          <li><a href="https://github.com/zehaog2/zehaog2.github.io/tree/main/analysis/lobster" target="_blank" rel="noopener noreferrer">代码和完整结果</a></li>
+        </ul>
+      </details>
+      <p>数据：<a href="https://doi.org/10.26008/1912/bco-dmo.939825.1" target="_blank" rel="noopener noreferrer">BCO-DMO 数据集 939825</a>（CC BY 4.0）。论文：<a href="https://doi.org/10.1111/gcb.70154" target="_blank" rel="noopener noreferrer">Annis 等，2025，Global Change Biology</a>。</p>
+      <p>与 Palak Tanwar 合作完成。</p>
+    </footer>
   </div>
 </div>

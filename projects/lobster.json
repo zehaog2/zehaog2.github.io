@@ -1,15 +1,15 @@
 {
   "id": "lobster",
   "cardTitle": "Lobster Survival",
-  "cardDesc": "Classification, regression, and Kaplan–Meier analysis of American lobster larval survival under Gulf of Maine thermal experiments (BCO-DMO).",
+  "cardDesc": "Wild-caught lobster larvae coped with cold and warm water better than lab-raised ones.",
   "title": "Lobster Larvae Survival",
   "period": "",
-  "overview": "",
+  "overview": "Lobster larvae caught in the wild coped with cold and warm water better than larvae raised in a lab. In the coldest tank, 65% of the wild ones survived. Every lab-raised one died.",
   "metrics": [],
   "details": [],
   "tags": [],
   "images": 0,
-  "github": "https://github.com/zehaog2",
+  "github": "https://github.com/zehaog2/zehaog2.github.io/tree/main/analysis/lobster",
   "published": true,
   "backgroundImage": "lobster.jpg",
   "popupFile": "lobster.html"
