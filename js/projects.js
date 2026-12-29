@@ -340,6 +340,51 @@
       .catch(() => {}); // the maps still work without place names
   }
 
+  /* Temperature nowcasting pop-up: open a larger, scrollable copy of a chart. */
+  function initMetCharts() {
+    const root = document.getElementById('met-popup');
+    if (!root || typeof HTMLDialogElement === 'undefined') return;
+    root.querySelectorAll('[data-met-chart]').forEach((chart) => {
+      const figure = chart.closest('figure');
+      const button = figure.querySelector('.met-zoom');
+      const title = figure.dataset.title;
+      button.setAttribute('aria-label', button.textContent.trim() + ': ' + title);
+      const open = () => openMetChart(figure, chart, title, root.dataset.close, button);
+      button.addEventListener('click', open);
+      chart.addEventListener('click', open);
+    });
+  }
+
+  function openMetChart(figure, chart, title, closeText, opener) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'met-dialog';
+    dialog.setAttribute('aria-label', title);
+    dialog.innerHTML =
+      `<header><h3>${escapeHtml(title)}</h3><button type="button">${escapeHtml(closeText)}</button></header>` +
+      '<div class="met-scroll" tabindex="0"></div>';
+    const key = figure.querySelector('.met-key').cloneNode(true);
+    key.querySelector('.met-zoom').remove();
+    dialog.insertBefore(key, dialog.lastElementChild);
+    dialog.lastElementChild.append(chart.cloneNode(true));
+    dialog.querySelector('button').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('keydown', (e) => {
+      e.stopPropagation(); // the page's own Escape and Tab handling is for the pop-up underneath
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        dialog.close();
+      }
+    });
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      dialog.remove();
+      if (document.contains(opener)) opener.focus({ preventScroll: true });
+    });
+    document.body.append(dialog);
+    dialog.showModal();
+  }
+
   function getFocusableInModal() {
     const modal = document.getElementById('modal-content');
     if (!modal) return [];
@@ -445,6 +490,9 @@
     if (isPublished && p.id === 'boston-uhi') {
       initBostonUhiInteractive();
     }
+    if (isPublished && p.id === 'met') {
+      initMetCharts();
+    }
     const modal = modalRoot;
     const title = modal ? modal.querySelector('.modal-title') : null;
     lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -506,6 +554,8 @@
 
   function hideModal() {
     openRequest++;
+    const enlarged = document.querySelector('.met-dialog[open]');
+    if (enlarged) enlarged.close();
     if (lastOpenIndex == null) return;
     const overlay = document.getElementById('modal-overlay');
     overlay.classList.remove('active');

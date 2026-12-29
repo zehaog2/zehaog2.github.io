@@ -1,25 +1,24 @@
 {
   "id": "met",
-  "cardTitle": "Volatile Weather Temperature Nowcasting",
-  "cardDesc": "Probabilistic temperature forecasting across 100+ stations using 21 NWP ensemble models.",
+  "cardTitle": "Predicting the High on Tricky Weather Days",
+  "cardDesc": "A system for the days when a sea breeze or trapped cold air throws off the forecast high.",
   "label": "",
-  "title": "Volatile Weather Temperature Nowcasting",
+  "title": "Predicting the High on Tricky Weather Days",
   "statusTag": "Project Ongoing",
   "period": "",
-  "overview": "A probabilistic temperature forecasting system that ingests output from 21 NWP models across 100+ ASOS/METAR stations. Uses ensemble spread analysis and IQR-based model ranking to outperform NWS and commercial baselines on edge cases like marine-layer and boundary-layer regimes.",
+  "overview": "A system in progress that forecasts the day’s high at 11 U.S. airports. It compares about 20 weather models, applies rules for each city, and shows how sure it is.",
   "metrics": [
-    { "value": "21", "label": "NWP Models" },
-    { "value": "100+", "label": "ASOS/METAR Stations" },
-    { "value": "12", "label": "City Microclimate Models" }
+    { "value": "About 20", "label": "Weather models" },
+    { "value": "11", "label": "U.S. airports" }
   ],
   "details": [
-    "Ensemble spread analysis with IQR-based model ranking for dynamic weighting",
-    "12 city-specific microclimate models covering boundary-layer, marine-layer, solar/stability regimes",
-    "Forecast reliability validated via freshness rules, staleness discounting, and geospatial cross-referencing",
-    "Demonstrated superior edge-case accuracy over NWS and commercial baselines"
+    "Measures how far apart the models are for each city",
+    "Uses rules for each city, such as sea breezes and cold air trapped near the ground",
+    "Reviews each miss and updates that city’s rules",
+    "Average miss at 10 AM fell from 1.35°F to 1.00°F in seven cities, November 20 to December 24, 2026"
   ],
   "tags": [],
-  "images": 2,
+  "images": 3,
   "github": "",
   "published": true,
   "backgroundImage": "met.jpg",

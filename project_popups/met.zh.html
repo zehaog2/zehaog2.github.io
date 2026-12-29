@@ -1,149 +1,233 @@
-<div class="project-popup-content met-popup">
-  <div class="modal-section">
-    <div class="modal-section-label">概述</div>
-    <p class="modal-overview">
-      天气应用早就显示气温,为什么还要做这件事?<br>
-      在普通的日子里,这些应用大多够用。但在复杂、高波动的日子里——海风时机、逆温破裂、云况变化与局地地形效应叠加在一起——预报的实际偏差会比一个数字所暗示的大得多。
-      把这些极端日子预测准,意义并不抽象:学校与户外作业者能更早做好热风险准备,公用事业能在高峰负荷前更聪明地调度,机场与城市运营能在天气快速切换时更顺畅,赛事与活动方也能更可靠地做出 go/no-go 决定。
-      本项目正是面向这一缺口:把实时观测、模型离散度与城市级物理信号结合起来,给出一个更清晰、更可解释的气温风险判断。气候系统正变得不再稳定、极端日子的频率上升,显式处理不确定性与机制切换的系统,价值会越来越突出。
-    </p>
-  </div>
+<article class="met-popup" id="met-popup" data-close="关闭">
+  <header>
+    <p class="met-lead">2026年3月19日，美国的一套全国综合预报认为，旧金山机场最高只有77°F（25°C）左右，实际却到了85°F（29°C）。我做这套系统，就是想提前发现这样的日子。</p>
+    <p class="met-meta">2026年12月更新 · 11座美国机场 · 约20个天气模型</p>
+    <p class="met-why">平常的日子，天气App报的最高气温已经够准。但在天气多变的日子，海风、云层或近地面的冷空气只要早到或晚走一个小时，最高气温就可能差好几度。学校和户外工作者防暑、电力公司估算用电、机场安排运行，都会受影响。</p>
+  </header>
 
-  <div class="modal-section">
-    <div class="modal-section-label">高波动日预测为什么难</div>
-    <ul class="detail-list">
-      <li>日最高气温对时机极为敏感:海风起时、逆温崩塌、云量演化与地形驱动的流动切换,任何一项偏差都可能让结果偏离若干度。</li>
-      <li>城市效应与邻近水体带来额外的微气候结构,大尺度模型未必能在决策时间尺度上分辨清楚。</li>
-      <li>这些过程一旦叠加,微小的时机误差会被放大,模型离散度往往迅速扩大。</li>
-    </ul>
-  </div>
-
-  <div class="modal-section">
-    <div class="modal-section-label">系统管线</div>
-    <div
-      class="met-stage-flow met-stage-flow--with-feedback"
-      role="list"
-      aria-label="正向流程:数据获取、城市模块、风险计算、输出;输出向城市模块提供反馈"
-    >
-      <div class="met-stage-card" role="listitem" tabindex="0" data-tip="AWS、Iowa Environmental Mesonet (IEM)、NOAA、NWS 等数据源。">
-        <div class="met-stage-title">数据获取</div>
-        <p class="met-stage-text">拉取并处理多源气象观测与集合预报输出</p>
+  <section>
+    <h3>旧金山，3月19日：海风来了，气温反而冲高</h3>
+    <p>下午4点刚过，风停了，气温从79°F降到75°F。5点刚过，西风增强，气温一下冲到当天的最高值，随后才开始下降。</p>
+    <figure data-title="旧金山，3月19日：海风来了，气温反而冲高">
+      <div class="met-key">
+        <span><i class="met-sw met-sw--actual"></i>机场实测</span>
+        <span><i class="met-sw met-sw--nbm"></i>全国综合预报（NBM）</span>
+        <span><i class="met-sw met-sw--hrrr"></i>HRRR</span>
+        <button type="button" class="met-zoom" aria-haspopup="dialog">放大</button>
       </div>
-      <div class="met-stage-arrow" aria-hidden="true">→</div>
-      <div class="met-stage-card" role="listitem" tabindex="0" data-tip="全局物理模块独立运行;各城市模块依赖局地微气候物理或规则,这些规则源自对最常见模型失败的天气工况进行分析与归类,并通过事后学习与规则迭代不断更新。">
-        <div class="met-stage-title">物理微调</div>
-        <p class="met-stage-text">气象学与逻辑规则驱动的分析管线</p>
-      </div>
-      <div class="met-stage-arrow" aria-hidden="true">→</div>
-      <div class="met-stage-card" role="listitem" tabindex="0" data-tip="基于离散度的排名与概率分析。">
-        <div class="met-stage-title">风险计算</div>
-        <p class="met-stage-text">集合分析与概率化实时预测</p>
-      </div>
-      <div class="met-stage-arrow" aria-hidden="true">→</div>
-      <div class="met-stage-card met-stage-card--diagnostic" role="listitem" tabindex="0" data-tip="温度预测、集合离散度、趋势行为与上下文诊断。失败案例会被复盘分析,然后回写到城市模块。">
-        <div class="met-stage-title">数据输出与分析</div>
-        <p class="met-stage-text">在预报旁同时给出离散度与机制风险背景</p>
-      </div>
-      <div class="met-feedback-band">
-        <div class="met-feedback-band-inner">
-          <svg class="met-feedback-svg" viewBox="0 0 100 22" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-            <defs>
-              <marker id="met-feedback-arrowhead" markerWidth="2.5" markerHeight="2.5" refX="1.9" refY="1.25" orient="auto">
-                <polygon points="0 0, 2.5 1.25, 0 2.5" fill="currentColor"/>
-              </marker>
-            </defs>
-            <path
-              d="M 90 2 L 90 15 L 14 15 L 14 5"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="0.3"
-              marker-end="url(#met-feedback-arrowhead)"
-            />
-          </svg>
-          <p class="met-feedback-caption">事后学习用于打磨城市模块规则与特定天气工况的处理方式。我把这种做法称为"额外过拟合"——它能把异常事件预测得格外准。</p>
+      <div class="met-chart met-chart--line" data-met-chart>
+        <div class="met-plot">
+          <img src="project_popups/assets/met/sf-2026-03-19.png" width="953" height="416" alt="旧金山机场上午11点到晚上9点的气温折线图。实测气温从63°F升到下午4:05的79°F，回落到75°F，5点刚过冲到84°F，最后降到72°F。全国综合预报在4点到5点之间达到77°F的峰值。HRRR从4点的86°F开始一路下降。">
+          <div aria-hidden="true">
+            <span class="met-x" style="left:4.35%">11:00</span>
+            <span class="met-x met-skip" style="left:13.48%">12:00</span>
+            <span class="met-x" style="left:22.61%">13:00</span>
+            <span class="met-x met-skip" style="left:31.74%">14:00</span>
+            <span class="met-x" style="left:40.87%">15:00</span>
+            <span class="met-x met-skip" style="left:50%">16:00</span>
+            <span class="met-x" style="left:59.13%">17:00</span>
+            <span class="met-x met-skip" style="left:68.26%">18:00</span>
+            <span class="met-x" style="left:77.39%">19:00</span>
+            <span class="met-x met-skip" style="left:86.52%">20:00</span>
+            <span class="met-x" style="left:95.65%">21:00</span>
+            <span class="met-y" style="top:8.8%">85°</span>
+            <span class="met-y" style="top:28.1%">80°</span>
+            <span class="met-y" style="top:47.6%">75°</span>
+            <span class="met-y" style="top:66.9%">70°</span>
+            <span class="met-y" style="top:86.3%">65°</span>
+            <i class="met-tie" style="left:52.3%;top:49.5%;height:17%"></i>
+            <span class="met-note" style="left:51.5%;top:67.5%">风停了</span>
+            <span class="met-note" style="left:69%;top:2.5%">海风到达<br><b>最高85°F</b></span>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-
-  <div class="modal-section">
-    <div class="modal-section-label">模型离散度 / IQR</div>
-    <figure class="met-figure met-spread-chart">
-      <img
-        class="met-chart-image"
-        src="project_popups/assets/met/IQR.png"
-        alt="选定城市的模型离散度与 IQR 图"
-        loading="lazy"
-        decoding="async"
-      >
+      <figcaption>官方最高气温：85°F。全国综合预报的峰值是77°F。HRRR下午4点那次预报从86°F起步，而当时机场实测只有75°F；它只报了降温，先降后升的过程完全没报出来。</figcaption>
     </figure>
-    <ul class="detail-list">
-      <li>该图展示了各家主要商用气温模型对 2026 年 5 月 8 日最高气温的预报。</li>
-      <li>图中的星标为重点模型,挑选依据包括近 7 日表现(RMSE 多控制在 2°F 以内)、偏差行为,以及在该城市当前天气工况下已知的模型优劣。</li>
-      <li>San Francisco (KSFO)、Los Angeles (KLAX) 离散度最大。这两座加州沿海城市处于典型的太平洋海洋边界层与海风工况,几乎挑战所有模型。</li>
-      <li>Denver (KDEN) 不确定性同样较高,与多山地形带来的变率以及边界层快速切换一致。</li>
-      <li>相对地,美国东海岸典型晴天的预报,比如 Philadelphia (KPHL)、Boston (KBOS)、首都 (KDCA),通常既准确又集中。</li>
-    </ul>
-  </div>
+    <p>教训：海风一到，通常说明当天的最高气温已经过去，但这次降温之前又冲高了一截。所以要等气温持续下降，才能认定最高值。</p>
+  </section>
 
-  <div class="modal-section">
-    <div class="modal-section-label">案例</div>
-    <div class="met-event-grid">
-      <article class="met-event-card">
-        <h4 class="met-event-title">KSFO - 2026 年 3 月 19 日</h4>
-        <p class="met-event-regime">工况:海风混合峰值与温度滞后</p>
-        <figure class="met-figure met-event-figure">
-          <img
-            class="met-chart-image"
-            src="project_popups/assets/met/event_trend_ksfo_2026-03-19.png"
-            alt="KSFO 2026 年 3 月 19 日最高气温窗口内实测与基线、HRRR 对比"
-            loading="lazy"
-            decoding="async"
-          >
-        </figure>
-        <ul class="detail-list">
-          <li><strong>模型遗漏:</strong> 在风向切换窗口内,温度仍可能继续上行;海风起并不必然意味着降温。</li>
-          <li><strong>观测:</strong> 海风约在下午 4 点起(HRRR 在 4 点更新,预报气温一路下行),气温由 78°F 回落至 75°F。随后西风加强,约下午 5 点气温迅速冲至 84°F,之后才进入海洋降温阶段。</li>
-          <li><strong>结果:</strong> 复盘海风起后的气温尖峰原因;明确处理过渡窗口;在确认日最高气温锁定之前,要求出现降温验证信号。</li>
-        </ul>
-      </article>
-      <article class="met-event-card">
-        <h4 class="met-event-title">KDCA - 2026 年 2 月 18 日</h4>
-        <p class="met-event-regime">工况:近地解耦与共识失效</p>
-        <figure class="met-figure met-event-figure">
-          <img
-            class="met-chart-image"
-            src="project_popups/assets/met/event_trend_kdca_2026-02-18.png"
-            alt="KDCA 2026 年 2 月 18 日最高气温窗口内实测与基线、HRRR 对比"
-            loading="lazy"
-            decoding="async"
-          >
-        </figure>
-        <ul class="detail-list">
-          <li><strong>模型遗漏:</strong> 当 KDCA 出现局地近地解耦时,区域整体与共识的偏暖结果可能无法兑现。</li>
-          <li><strong>观测:</strong> 内陆邻站保持偏暖,而 KDCA 在独特的解耦条件下未能与之收敛。</li>
-          <li><strong>结果:</strong> 即便整体指引偏高,也要把局地解耦诊断提升为硬性风险控制。</li>
-        </ul>
-      </article>
-    </div>
-  </div>
+  <section>
+    <h3>华盛顿，2月18日：天黑以后才到最高气温</h3>
+    <p>当天无风多云，机场下午大部分时间只有40多°F，更靠内陆的马纳萨斯却到了57°F。天黑后吹来南风，把机场气温推到当天最高，而HRRR当时预报的是降温。</p>
+    <figure data-title="华盛顿，2月18日：天黑以后才到最高气温">
+      <div class="met-key">
+        <span><i class="met-sw met-sw--actual"></i>机场实测</span>
+        <span><i class="met-sw met-sw--nbm"></i>全国综合预报（NBM）</span>
+        <span><i class="met-sw met-sw--hrrr"></i>HRRR</span>
+        <button type="button" class="met-zoom" aria-haspopup="dialog">放大</button>
+      </div>
+      <div class="met-chart met-chart--line" data-met-chart>
+        <div class="met-plot">
+          <img src="project_popups/assets/met/dc-2026-02-18.png" width="953" height="416" alt="华盛顿里根机场上午10点到晚上8点的气温折线图。实测气温从39°F升到下午2点的48°F，傍晚前在44到50°F之间波动，晚上7点后升到52°F。全国综合预报在下午3点到5点之间达到接近55°F的峰值。HRRR从傍晚6点的48°F降到46°F。">
+          <div aria-hidden="true">
+            <span class="met-x" style="left:4.35%">10:00</span>
+            <span class="met-x met-skip" style="left:13.48%">11:00</span>
+            <span class="met-x" style="left:22.61%">12:00</span>
+            <span class="met-x met-skip" style="left:31.74%">13:00</span>
+            <span class="met-x" style="left:40.87%">14:00</span>
+            <span class="met-x met-skip" style="left:50%">15:00</span>
+            <span class="met-x" style="left:59.13%">16:00</span>
+            <span class="met-x met-skip" style="left:68.26%">17:00</span>
+            <span class="met-x" style="left:77.39%">18:00</span>
+            <span class="met-x met-skip" style="left:86.52%">19:00</span>
+            <span class="met-x" style="left:95.65%">20:00</span>
+            <span class="met-y met-skip" style="top:7.8%">54°</span>
+            <span class="met-y" style="top:19.8%">52°</span>
+            <span class="met-y met-skip" style="top:31.6%">50°</span>
+            <span class="met-y" style="top:43.4%">48°</span>
+            <span class="met-y met-skip" style="top:55.4%">46°</span>
+            <span class="met-y" style="top:67.2%">44°</span>
+            <span class="met-y met-skip" style="top:79%">42°</span>
+            <span class="met-y" style="top:91%">40°</span>
+            <i class="met-tie met-tie--sun" style="left:75.5%;top:0%;height:100%"></i>
+            <span class="met-note met-note--end" style="right:25.5%;top:86%">日落</span>
+            <i class="met-tie" style="left:85.3%;top:46%;height:16%"></i>
+            <span class="met-note met-note--end" style="right:1%;top:63%">南风到达<br><b>最高51°F，20:23</b></span>
+          </div>
+        </div>
+      </div>
+      <figcaption>官方最高气温：51°F，出现在晚上8:23，图上还没画到。全国综合预报的峰值接近55°F。HRRR傍晚6点那次预报显示气温缓慢下降。</figcaption>
+    </figure>
+    <p>教训：多云的机场如果比内陆冷很多，就算各个模型意见一致，也不能太相信预报。太阳下山了，也不代表最高气温已经定了。</p>
+  </section>
 
-  <div class="modal-section">
-    <div class="modal-section-label">技术可信度</div>
-    <ul class="detail-list">
-      <li>模块化架构。</li>
-      <li>透明且可扩展的局地规则:城市行为以配置或物理形式显式表达,并通过规范化的 schema 规划保证覆盖增加时输出仍然一致。</li>
-      <li>预报旁同时呈现集合离散度、趋势行为与上下文诊断,用于量化置信度并突出工况风险。</li>
-      <li>若把该系统用于普通(非高波动)日的气温预测,模型输入会被赋予较高权重。(但在那种日子,任何天气应用其实都够用了。)</li>
-    </ul>
-  </div>
+  <section>
+    <h3>各个模型差多少？</h3>
+    <p>每座城市我都会对比约20个天气模型，大部分是公开的。每个点是一个模型预报的当天最高气温，方框里是居中的那一半预报。方框窄，说明模型意见一致，但不代表它们报对了。</p>
+    <figure class="met-wide" data-title="各模型预报与官方最高气温，2026年5月8日">
+      <div class="met-key">
+        <span><i class="met-sw met-sw--high"></i>官方最高气温</span>
+        <span><i class="met-sw met-sw--diamond"></i>HRRR</span>
+        <span><i class="met-sw met-sw--star"></i>重点模型</span>
+        <span><i class="met-sw met-sw--dot"></i>其他模型</span>
+        <span><i class="met-sw met-sw--box"></i>居中的一半预报</span>
+        <button type="button" class="met-zoom" aria-haspopup="dialog">放大</button>
+      </div>
+      <div class="met-chart met-chart--spread" data-met-chart>
+        <div class="met-cities" aria-hidden="true">
+          <span class="met-city" style="top:4.55%">奥斯汀 <small>KAUS</small></span>
+          <span class="met-city" style="top:13.64%">丹佛 <small>KDEN</small></span>
+          <span class="met-city" style="top:22.73%">旧金山 <small>KSFO</small></span>
+          <span class="met-city" style="top:31.82%">洛杉矶 <small>KLAX</small></span>
+          <span class="met-city" style="top:40.91%">迈阿密 <small>KMIA</small></span>
+          <span class="met-city" style="top:50%">拉斯维加斯 <small>KLAS</small></span>
+          <span class="met-city" style="top:59.09%">波士顿 <small>KBOS</small></span>
+          <span class="met-city" style="top:68.18%">费城 <small>KPHL</small></span>
+          <span class="met-city" style="top:77.27%">华盛顿 <small>KDCA</small></span>
+          <span class="met-city" style="top:86.36%">芝加哥 <small>KMDW</small></span>
+          <span class="met-city" style="top:95.45%">新奥尔良 <small>KMSY</small></span>
+        </div>
+        <div class="met-plot">
+          <img src="project_popups/assets/met/spread-newest-runs-2026-05-08.png" width="1570" height="1081" alt="11座城市2026年5月8日最高气温预报的箱线图，并标出各地的官方最高气温。所有数值见下方表格。">
+          <div aria-hidden="true">
+            <span class="met-x" style="left:9.26%">60°</span>
+            <span class="met-x met-skip" style="left:19.79%">65°</span>
+            <span class="met-x" style="left:30.32%">70°</span>
+            <span class="met-x met-skip" style="left:40.84%">75°</span>
+            <span class="met-x" style="left:51.37%">80°</span>
+            <span class="met-x met-skip" style="left:61.89%">85°</span>
+            <span class="met-x" style="left:72.42%">90°</span>
+            <span class="met-x met-skip" style="left:82.95%">95°</span>
+            <span class="met-x" style="left:93.47%">100°</span>
+            <span class="met-hi" style="left:53.47%;top:8.15%"><b>81°</b></span>
+            <span class="met-hi" style="left:26.11%;top:17.24%"><b>68°</b></span>
+            <span class="met-hi" style="left:9.26%;top:25.43%"><b>60°</b></span>
+            <span class="met-hi" style="left:28.21%;top:34.52%"><b>69°</b></span>
+            <span class="met-hi" style="left:78.74%;top:43.61%"><b>93°</b></span>
+            <span class="met-hi" style="left:93.47%;top:53.1%"><b>100°</b></span>
+            <span class="met-hi" style="left:13.47%;top:61.79%"><b>62°</b></span>
+            <span class="met-hi" style="left:32.42%;top:70.88%"><b>71°</b></span>
+            <span class="met-hi" style="left:38.74%;top:79.97%"><b>74°</b></span>
+            <span class="met-hi" style="left:19.79%;top:89.06%"><b>65°</b></span>
+            <span class="met-hi" style="left:49.26%;top:98.15%"><b>79°</b></span>
+          </div>
+        </div>
+      </div>
+      <figcaption>2026年5月8日美东时间中午前后能拿到的预报，单位°F，官方最高气温是事后加上的。方框颜色表示宽度：绿色不到2°F，黄色2–4°F，橙色超过4°F。</figcaption>
+    </figure>
+    <p>11座城市里，只有丹佛、洛杉矶和芝加哥这3座的官方最高气温落在方框内。另外8座中有7座比方框更热，说明多数模型在那里报低了，只有旧金山比方框更凉。华盛顿的方框宽不到2°F，但实际最高是74°F，只有HRRR报得这么高。</p>
+    <p>这张图是2026年12月重新画的。最初的版本从每个模型保存过的所有预报里取最高的一次，有些已经是一天多以前的了。这让居中的预报平均偏高约1°F，落在方框内的城市也从3座变成了5座。现在这一版和系统目前的做法一样，每个模型只用最新的一次预报，但没有加上后文提到的逐个模型修正。</p>
+    <details>
+      <summary>11座城市的具体数字</summary>
+      <div>
+        <table class="met-table">
+          <thead><tr><th scope="col">城市</th><th scope="col">居中的一半</th><th scope="col">官方最高</th><th scope="col">结果</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">奥斯汀</th><td>75.5–80.0</td><td>81</td><td>高1.0°</td></tr>
+          <tr><th scope="row">丹佛</th><td>66.0–69.0</td><td>68</td><td>在方框内</td></tr>
+          <tr><th scope="row">旧金山</th><td>61.1–64.0</td><td>60</td><td>低1.1°</td></tr>
+          <tr><th scope="row">洛杉矶</th><td>66.5–69.3</td><td>69</td><td>在方框内</td></tr>
+          <tr><th scope="row">迈阿密</th><td>90.2–92.8</td><td>93</td><td>高0.2°</td></tr>
+          <tr><th scope="row">拉斯维加斯</th><td>96.9–99.0</td><td>100</td><td>高1.0°</td></tr>
+          <tr><th scope="row">波士顿</th><td>59.3–61.2</td><td>62</td><td>高0.8°</td></tr>
+          <tr><th scope="row">费城</th><td>67.0–68.9</td><td>71</td><td>高2.1°</td></tr>
+          <tr><th scope="row">华盛顿</th><td>70.5–72.2</td><td>74</td><td>高1.8°</td></tr>
+          <tr><th scope="row">芝加哥</th><td>64.6–66.0</td><td>65</td><td>在方框内</td></tr>
+          <tr><th scope="row">新奥尔良</th><td>75.6–77.0</td><td>79</td><td>高2.0°</td></tr>
+          </tbody>
+        </table>
+        <p>单位均为°F。</p>
+      </div>
+    </details>
+  </section>
 
-  <div class="modal-section">
-    <div class="modal-section-label">局限与下一步</div>
-    <ul class="detail-list">
-      <li>局限:尚未建立完整的历史档案校准框架;通过优化概率化建模,风险分析的效率仍有提升空间。</li>
-      <li>当前优势:在最难的工况上提供了可审计的事件复盘、不确定性诊断与可靠性控制。</li>
-      <li>近期下一步:继续针对失败工况开展定向研究,并把研究成果转化为显式的代码与文档更新;研究更高效的贝叶斯框架以改进风险分析。</li>
+  <section>
+    <h3>系统怎么运作</h3>
+    <ol class="met-steps">
+      <li><b>收集数据。</b> 机场实测、附近站点，以及每个天气模型最新的一次预报。</li>
+      <li><b>套用当地规则。</b> 每座城市都有自己的规则，比如旧金山看海风，华盛顿看近地面滞留的冷空气。</li>
+      <li><b>衡量分歧。</b> 看各个模型相差多少，过时的数据不用。</li>
+      <li><b>预报最高气温。</b> 给出最可能的最高气温，以及系统有多大把握。</li>
+    </ol>
+    <p>每次报错之后，我都会查明原因，再更新那座城市的规则。</p>
+  </section>
+
+  <section>
+    <h3>有没有越来越准？</h3>
+    <p>今年秋天我改了三处：只用每个模型最新的一次预报；按每个模型近期在该机场的平均误差做修正；不再用全部模型，而是取五个模型的中间值。在测试的三个时间点，平均误差都变小了。</p>
+    <figure>
+      <table class="met-table met-table--results">
+        <thead><tr><th scope="col">预报时间</th><th scope="col">改进前</th><th scope="col">现在</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">6:00</th><td>1.39°F</td><td><b>1.10°F</b></td></tr>
+          <tr><th scope="row">10:00</th><td>1.35°F</td><td><b>1.00°F</b></td></tr>
+          <tr><th scope="row">14:00</th><td>0.98°F</td><td><b>0.64°F</b></td></tr>
+        </tbody>
+      </table>
+      <figcaption>当天最高气温的平均误差。七座城市，2026年11月20日至12月24日每天都算。</figcaption>
+    </figure>
+    <p>另外四座城市也有改善，上午10点的平均误差从1.54°F降到1.18°F。只改用最新的预报还不够：在我的测试里，单做这一项改动，上午10点的平均误差反而升到1.83°F，因为旧预报偏高，正好掩盖了模型普遍报低的问题。所以还要对每个模型分别修正。</p>
+  </section>
+
+  <section>
+    <h3>还不确定的地方</h3>
+    <ul class="met-list">
+      <li>目前只测了秋末冬初的五周，对比的是我自己的旧方法，而且所有日子都算在内，不只是天气多变的日子。春夏还会再测一次。</li>
+      <li>这五个模型是看过早期结果后才选的，换成新的日子，进步可能没这么大。</li>
+      <li>五个模型里有一个商业预报，单独用反而更准：同样三个时间点的平均误差是1.04°F、0.95°F和0.52°F。部分原因是它用的数据时间更近。</li>
+      <li>按天气类型换用不同模型并没有帮助：平均误差1.57°F，而每天固定用同样五个模型是1.42°F。</li>
     </ul>
-  </div>
-</div>
+  </section>
+
+  <footer class="met-foot">
+    <details>
+      <summary>名词解释</summary>
+      <dl>
+        <div><dt>NBM</dt><dd>美国国家综合预报（National Blend of Models），NOAA每小时把美国和其他机构的天气模型综合成一份预报。这里用它代表一般的天气App。</dd></div>
+        <div><dt>HRRR</dt><dd>高分辨率快速更新模型（High-Resolution Rapid Refresh），NOAA的天气模型，精细到3公里，每小时更新。</dd></div>
+        <div><dt>官方最高气温</dt><dd>美国国家气象局在该机场每日气候报告中公布的最高气温。</dd></div>
+        <div><dt>重点模型</dt><dd>我根据近期准确度和已知长处，为每座城市手动挑选的模型。洛杉矶、新奥尔良和迈阿密当时没有设置。</dd></div>
+      </dl>
+    </details>
+    <details>
+      <summary>图表与数据说明</summary>
+      <ul>
+        <li>两张折线图的机场实测每五分钟一次，四舍五入到整数摄氏度，所以可能与官方最高气温相差约1°F。</li>
+        <li>蓝线取的是每个小时最新保存的NBM预报。橙线是单独一次HRRR预报，取最高气温出现前至少一小时发布的最新一次。</li>
+        <li>模型对比图用的是每个模型在美东时间中午12:03前已经收到、并且覆盖到当天傍晚的最新一次预报。方框里的黑线是中间值。蓝色菱形外的橙色圆圈表示HRRR也是重点模型。灰色小点是重复标出的偏离较远的数值。</li>
+        <li>准确度测试按每个模型过去60天在该机场的平均误差做修正。</li>
+      </ul>
+    </details>
+    <p>数据来源：<a href="https://vlab.noaa.gov/web/mdl/nbm" target="_blank" rel="noopener noreferrer">NBM</a>、<a href="https://rapidrefresh.noaa.gov/hrrr/" target="_blank" rel="noopener noreferrer">HRRR</a>、<a href="https://mesonet.agron.iastate.edu/nws/clitable.php" target="_blank" rel="noopener noreferrer">官方最高气温</a>、<a href="https://mesonet.agron.iastate.edu/request/download.phtml" target="_blank" rel="noopener noreferrer">每小时机场报告</a>、<a href="https://www.ncei.noaa.gov/products/land-based-station/automated-surface-weather-observing-systems" target="_blank" rel="noopener noreferrer">五分钟机场实测</a></p>
+  </footer>
+</article>

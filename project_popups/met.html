@@ -1,149 +1,233 @@
-<div class="project-popup-content met-popup">
-  <div class="modal-section">
-    <div class="modal-section-label">Overview</div>
-    <p class="modal-overview">
-      If weather apps already show temperature, why build another temperature prediction system? <br>
-      On normal days, those apps are usually good enough. But on messy, high-volatility days—when sea-breeze timing, inversion breakup, cloud shifts, and local terrain effects all collide—the forecast can swing much more than a single number suggests.
-      Getting those extremes right has real downstream value: better heat-risk planning for schools and outdoor workers, smarter utility load preparation during peak demand, better airport and city operations during rapid regime shifts, and more reliable timing for event organizers making go/no-go decisions.
-      That is the gap this project focuses on: combining real-time observations, model spread, and city-specific physics signals to produce a clearer, more interpretable read on temperature risk. And as climate patterns become less stable and extreme-day behavior becomes more frequent, systems that explicitly handle uncertainty and regime transitions will likely become increasingly important.
-    </p>
-  </div>
+<article class="met-popup" id="met-popup" data-close="Close">
+  <header>
+    <p class="met-lead">On March 19, 2026, a national forecast blend had San Francisco’s airport peaking near 77°F. It reached 85°F. I’m building a system to catch days like that.</p>
+    <p class="met-meta">Updated December 2026 · 11 U.S. airports · about 20 weather models</p>
+    <p class="met-why">On an ordinary day, any weather app gets the high about right. On a tricky one, a sea breeze, a cloud deck or a pool of cold air arrives or leaves an hour off schedule, and the high moves by several degrees. That matters to schools and outdoor crews planning for heat, to utilities planning for demand, and to airports.</p>
+  </header>
 
-  <div class="modal-section">
-    <div class="modal-section-label">Why Volatile-Day Forecasting Is Hard</div>
-    <ul class="detail-list">
-      <li>Daily maximum temperature is highly sensitive to timing: sea-breeze onset, inversion erosion, cloud cover evolution, and terrain-driven flow shifts can each move outcomes by several degrees.</li>
-      <li>Urban effects and nearby water bodies add additional microclimate structure that broad models may not resolve at decision time scales.</li>
-      <li>When these processes overlap, small timing errors compound, and model spread often widens sharply.</li>
-    </ul>
-  </div>
-
-  <div class="modal-section">
-    <div class="modal-section-label">System Pipeline</div>
-    <div
-      class="met-stage-flow met-stage-flow--with-feedback"
-      role="list"
-      aria-label="Forward path: data fetcher, city modules, risk calculator, outputs; feedback from outputs to city modules"
-    >
-      <div class="met-stage-card" role="listitem" tabindex="0" data-tip="AWS, Iowa Environmental Mesonet (IEM), NOAA, NWS, etc.">
-        <div class="met-stage-title">Data fetcher</div>
-        <p class="met-stage-text">Pulls and processes multi-source weather observations and ensemble output</p>
+  <section>
+    <h3>San Francisco, March 19: the sea breeze made it hotter</h3>
+    <p>Just after 4 PM the wind went calm, and the temperature slipped from 79°F to 75°F. Just after 5 PM a west wind picked up, and the airport jumped to its high for the day before cooling.</p>
+    <figure data-title="San Francisco, March 19: the sea breeze made it hotter">
+      <div class="met-key">
+        <span><i class="met-sw met-sw--actual"></i>Airport reading</span>
+        <span><i class="met-sw met-sw--nbm"></i>National blend (NBM)</span>
+        <span><i class="met-sw met-sw--hrrr"></i>HRRR</span>
+        <button type="button" class="met-zoom" aria-haspopup="dialog">Enlarge</button>
       </div>
-      <div class="met-stage-arrow" aria-hidden="true">→</div>
-      <div class="met-stage-card" role="listitem" tabindex="0" data-tip="A global physics module runs independently. Individual city modules depend on microclimate physics or local rules, which are initiated by analyzing and sorting the most common model failure type weather regimes. Recursively updated with post-event learning and rule updates.">
-        <div class="met-stage-title">Physics Fine-Tuning</div>
-        <p class="met-stage-text">Meteorology & logic rules' analytical pipelines</p>
-      </div>
-      <div class="met-stage-arrow" aria-hidden="true">→</div>
-      <div class="met-stage-card" role="listitem" tabindex="0" data-tip="Spread-based ranking and probabilistic analysis">
-        <div class="met-stage-title">Risk calculator</div>
-        <p class="met-stage-text">Ensemble analysis, probabilistic nowcast</p>
-      </div>
-      <div class="met-stage-arrow" aria-hidden="true">→</div>
-      <div class="met-stage-card met-stage-card--diagnostic" role="listitem" tabindex="0" data-tip="Temperature forecast, ensemble spread, trend behavior, contextual diagnostics. Failed predicted results are researched & analyzed before being updated to city modules">
-        <div class="met-stage-title">Data outputs, Analysis</div>
-        <p class="met-stage-text">Nowcast alongside spread and regime-risk context</p>
-      </div>
-      <div class="met-feedback-band">
-        <div class="met-feedback-band-inner">
-          <svg class="met-feedback-svg" viewBox="0 0 100 22" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-            <defs>
-              <marker id="met-feedback-arrowhead" markerWidth="2.5" markerHeight="2.5" refX="1.9" refY="1.25" orient="auto">
-                <polygon points="0 0, 2.5 1.25, 0 2.5" fill="currentColor"/>
-              </marker>
-            </defs>
-            <path
-              d="M 90 2 L 90 15 L 14 15 L 14 5"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="0.3"
-              marker-end="url(#met-feedback-arrowhead)"
-            />
-          </svg>
-          <p class="met-feedback-caption">Post-event learning refines city module rules and specific weather regime handling. I call this extra-overfitting, which predicts outlier events extremely well.</p>
+      <div class="met-chart met-chart--line" data-met-chart>
+        <div class="met-plot">
+          <img src="project_popups/assets/met/sf-2026-03-19.png" width="953" height="416" alt="Line chart for San Francisco airport, 11 AM to 9 PM. The airport reading climbs from 63 to 79°F by 4:05 PM, dips to 75, jumps to 84 just after 5 PM, then falls to 72. The national blend peaks at 77°F between 4 and 5 PM. HRRR starts at 86°F at 4 PM and only falls.">
+          <div aria-hidden="true">
+            <span class="met-x" style="left:4.35%">11 AM</span>
+            <span class="met-x met-skip" style="left:13.48%">12 PM</span>
+            <span class="met-x" style="left:22.61%">1 PM</span>
+            <span class="met-x met-skip" style="left:31.74%">2 PM</span>
+            <span class="met-x" style="left:40.87%">3 PM</span>
+            <span class="met-x met-skip" style="left:50%">4 PM</span>
+            <span class="met-x" style="left:59.13%">5 PM</span>
+            <span class="met-x met-skip" style="left:68.26%">6 PM</span>
+            <span class="met-x" style="left:77.39%">7 PM</span>
+            <span class="met-x met-skip" style="left:86.52%">8 PM</span>
+            <span class="met-x" style="left:95.65%">9 PM</span>
+            <span class="met-y" style="top:8.8%">85°</span>
+            <span class="met-y" style="top:28.1%">80°</span>
+            <span class="met-y" style="top:47.6%">75°</span>
+            <span class="met-y" style="top:66.9%">70°</span>
+            <span class="met-y" style="top:86.3%">65°</span>
+            <i class="met-tie" style="left:52.3%;top:49.5%;height:17%"></i>
+            <span class="met-note" style="left:51.5%;top:67.5%">Wind goes calm</span>
+            <span class="met-note" style="left:69%;top:2.5%">Sea breeze hits<br><b>High: 85°F</b></span>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-
-  <div class="modal-section">
-    <div class="modal-section-label">Model Spread / IQR</div>
-    <figure class="met-figure met-spread-chart">
-      <img
-        class="met-chart-image"
-        src="project_popups/assets/met/IQR.png"
-        alt="Model spread and IQR chart across selected cities"
-        loading="lazy"
-        decoding="async"
-      >
+      <figcaption>Official high: 85°F. The national blend peaked at 77°F. HRRR’s 4 PM run started at 86°F, when the airport read 75°F, and showed only cooling, so it missed both the dip and the jump.</figcaption>
     </figure>
-    <ul class="detail-list">
-      <li>This graph depicts each major commercial temperature model's maximum temperature forecast for May 8th, 2026.</li>
-      <li>The stars, or the focus models, are selected from all models using a recent 7-day skill (mostly RMSE kept to less than 2 degrees fahrenheit), bias behavior, and known model strengths or weaknesses under the city’s active weather regime.</li>
-      <li>San Francisco (KSFO), Los Angeles (KLAX) show the widest spread. The two Californian coastal cities reflect a typical strong Pacific marine-layer and sea-breeze regime, troubling most models.</li>
-      <li>Denver (KDEN) also shows elevated uncertainty, consistent with mountainous terrain-driven variability and rapid boundary-layer transitions. </li>
-      <li>By contrast, model forecasts for a typical sunny day on the United States East Coast like Philadelphia (KPHL), Boston (KBOS), or the capital (KDCA) are probably both accurate and precise.</li>
-    </ul>
-  </div>
+    <p>The lesson: a sea breeze usually means the day’s high is behind you. This one brought one last jump first, so the high shouldn’t be called final until the temperature is falling steadily.</p>
+  </section>
 
-  <div class="modal-section">
-    <div class="modal-section-label">Examples</div>
-    <div class="met-event-grid">
-      <article class="met-event-card">
-        <h4 class="met-event-title">KSFO - Mar 19, 2026</h4>
-        <p class="met-event-regime">Regime: Sea-breeze mixing spike with thermal lag</p>
-        <figure class="met-figure met-event-figure">
-          <img
-            class="met-chart-image"
-            src="project_popups/assets/met/event_trend_ksfo_2026-03-19.png"
-            alt="KSFO March 19 2026 actual versus baseline and HRRR around Tmax window"
-            loading="lazy"
-            decoding="async"
-          >
-        </figure>
-        <ul class="detail-list">
-          <li><strong>What Models Missed:</strong> Upside can persist into the wind-shift window; sea-breeze onset never implies cooling.</li>
-          <li><strong>Observations:</strong> As the sea breeze starts around 4pm (HRRR, updated at 4pm, forecasts a straight downward trend for temperature), temperature dips from 78 to 75. Then the west wind grew stronger, and temperature quickly spiked to 84 around 5pm before the marine cooling phase.</li>
-          <li><strong>Result:</strong> Examine reasons for temperature spike during sea-breeze onset; treat transition windows explicitly; require cooling confirmation signals before declaring the daily maximum locked.</li>
-        </ul>
-      </article>
-      <article class="met-event-card">
-        <h4 class="met-event-title">KDCA - Feb 18, 2026</h4>
-        <p class="met-event-regime">Regime: Surface decoupling and consensus failure</p>
-        <figure class="met-figure met-event-figure">
-          <img
-            class="met-chart-image"
-            src="project_popups/assets/met/event_trend_kdca_2026-02-18.png"
-            alt="KDCA February 18 2026 actual versus baseline and HRRR around Tmax window"
-            loading="lazy"
-            decoding="async"
-          >
-        </figure>
-        <ul class="detail-list">
-          <li><strong>What Models Missed:</strong> Regional and consensus warmth can fail to realize at KDCA when local surface decoupling is active.</li>
-          <li><strong>Observations:</strong> Inland neighbors stayed warmer while KDCA failed to converge under unique decoupling conditions.</li>
-          <li><strong>Result:</strong> Elevate local decoupling diagnostics to hard-stop risk controls, even when broader guidance clusters higher.</li>
-        </ul>
-      </article>
-    </div>
-  </div>
+  <section>
+    <h3>Washington, February 18: the high came after dark</h3>
+    <p>Under calm, cloudy skies the airport stayed in the 40s for most of the afternoon, while Manassas, farther inland, reached 57°F. After dark a south wind arrived and pushed the airport up to its high, just as HRRR predicted cooling.</p>
+    <figure data-title="Washington, February 18: the high came after dark">
+      <div class="met-key">
+        <span><i class="met-sw met-sw--actual"></i>Airport reading</span>
+        <span><i class="met-sw met-sw--nbm"></i>National blend (NBM)</span>
+        <span><i class="met-sw met-sw--hrrr"></i>HRRR</span>
+        <button type="button" class="met-zoom" aria-haspopup="dialog">Enlarge</button>
+      </div>
+      <div class="met-chart met-chart--line" data-met-chart>
+        <div class="met-plot">
+          <img src="project_popups/assets/met/dc-2026-02-18.png" width="953" height="416" alt="Line chart for Washington Reagan airport, 10 AM to 8 PM. The airport reading climbs from 39 to 48°F by 2 PM, swings between 44 and 50 through late afternoon, then rises to 52 after 7 PM. The national blend peaks near 55°F between 3 and 5 PM. HRRR starts at 48°F at 6 PM and falls to 46.">
+          <div aria-hidden="true">
+            <span class="met-x" style="left:4.35%">10 AM</span>
+            <span class="met-x met-skip" style="left:13.48%">11 AM</span>
+            <span class="met-x" style="left:22.61%">12 PM</span>
+            <span class="met-x met-skip" style="left:31.74%">1 PM</span>
+            <span class="met-x" style="left:40.87%">2 PM</span>
+            <span class="met-x met-skip" style="left:50%">3 PM</span>
+            <span class="met-x" style="left:59.13%">4 PM</span>
+            <span class="met-x met-skip" style="left:68.26%">5 PM</span>
+            <span class="met-x" style="left:77.39%">6 PM</span>
+            <span class="met-x met-skip" style="left:86.52%">7 PM</span>
+            <span class="met-x" style="left:95.65%">8 PM</span>
+            <span class="met-y met-skip" style="top:7.8%">54°</span>
+            <span class="met-y" style="top:19.8%">52°</span>
+            <span class="met-y met-skip" style="top:31.6%">50°</span>
+            <span class="met-y" style="top:43.4%">48°</span>
+            <span class="met-y met-skip" style="top:55.4%">46°</span>
+            <span class="met-y" style="top:67.2%">44°</span>
+            <span class="met-y met-skip" style="top:79%">42°</span>
+            <span class="met-y" style="top:91%">40°</span>
+            <i class="met-tie met-tie--sun" style="left:75.5%;top:0%;height:100%"></i>
+            <span class="met-note met-note--end" style="right:25.5%;top:86%">Sunset</span>
+            <i class="met-tie" style="left:85.3%;top:46%;height:16%"></i>
+            <span class="met-note met-note--end" style="right:1%;top:63%">South wind arrives<br><b>High: 51°F, 8:23 PM</b></span>
+          </div>
+        </div>
+      </div>
+      <figcaption>Official high: 51°F at 8:23 PM, just after the chart ends. The national blend peaked near 55°F. HRRR’s 6 PM run showed a slow cooldown.</figcaption>
+    </figure>
+    <p>The lesson: when a cloudy airport stays much colder than places inland, trust the forecasts less, even when they agree. And sunset doesn’t mean the high is in.</p>
+  </section>
 
-  <div class="modal-section">
-    <div class="modal-section-label">Technical Credibility</div>
-    <ul class="detail-list">
-      <li>Modular architecture</li>
-      <li>Transparent & Scalable local rules: city behavior is explicit in configuration or physics, with normalized-schema planning to keep outputs consistent as coverage grows.</li>
-      <li>Ensemble spread, trend behavior, and contextual diagnostics are surfaced alongside the forecast to quantify confidence and highlight regime risk.</li>
-      <li>If this system is used to predict temperature on a non-volatile day, inputs from models are weighted heavily. (But at that point, any weather app performs just as well.)</li>
-    </ul>
-  </div>
+  <section>
+    <h3>How far apart are the models?</h3>
+    <p>For each city I compare about 20 weather models, most of them public. Each dot is one model’s forecast of the day’s high, and the box holds the middle half of them. A narrow box means the models agree. It doesn’t mean they’re right.</p>
+    <figure class="met-wide" data-title="Model forecasts and official highs, May 8, 2026">
+      <div class="met-key">
+        <span><i class="met-sw met-sw--high"></i>Official high</span>
+        <span><i class="met-sw met-sw--diamond"></i>HRRR</span>
+        <span><i class="met-sw met-sw--star"></i>Focus model</span>
+        <span><i class="met-sw met-sw--dot"></i>Other model</span>
+        <span><i class="met-sw met-sw--box"></i>Middle half</span>
+        <button type="button" class="met-zoom" aria-haspopup="dialog">Enlarge</button>
+      </div>
+      <div class="met-chart met-chart--spread" data-met-chart>
+        <div class="met-cities" aria-hidden="true">
+          <span class="met-city" style="top:4.55%">Austin <small>KAUS</small></span>
+          <span class="met-city" style="top:13.64%">Denver <small>KDEN</small></span>
+          <span class="met-city" style="top:22.73%">San Francisco <small>KSFO</small></span>
+          <span class="met-city" style="top:31.82%">Los Angeles <small>KLAX</small></span>
+          <span class="met-city" style="top:40.91%">Miami <small>KMIA</small></span>
+          <span class="met-city" style="top:50%">Las Vegas <small>KLAS</small></span>
+          <span class="met-city" style="top:59.09%">Boston <small>KBOS</small></span>
+          <span class="met-city" style="top:68.18%">Philadelphia <small>KPHL</small></span>
+          <span class="met-city" style="top:77.27%">Washington <small>KDCA</small></span>
+          <span class="met-city" style="top:86.36%">Chicago <small>KMDW</small></span>
+          <span class="met-city" style="top:95.45%">New Orleans <small>KMSY</small></span>
+        </div>
+        <div class="met-plot">
+          <img src="project_popups/assets/met/spread-newest-runs-2026-05-08.png" width="1570" height="1081" alt="Box plot of model forecasts for the high on May 8, 2026 in 11 cities, with each official high marked. Every value is in the table below.">
+          <div aria-hidden="true">
+            <span class="met-x" style="left:9.26%">60°</span>
+            <span class="met-x met-skip" style="left:19.79%">65°</span>
+            <span class="met-x" style="left:30.32%">70°</span>
+            <span class="met-x met-skip" style="left:40.84%">75°</span>
+            <span class="met-x" style="left:51.37%">80°</span>
+            <span class="met-x met-skip" style="left:61.89%">85°</span>
+            <span class="met-x" style="left:72.42%">90°</span>
+            <span class="met-x met-skip" style="left:82.95%">95°</span>
+            <span class="met-x" style="left:93.47%">100°</span>
+            <span class="met-hi" style="left:53.47%;top:8.15%"><b>81°</b></span>
+            <span class="met-hi" style="left:26.11%;top:17.24%"><b>68°</b></span>
+            <span class="met-hi" style="left:9.26%;top:25.43%"><b>60°</b></span>
+            <span class="met-hi" style="left:28.21%;top:34.52%"><b>69°</b></span>
+            <span class="met-hi" style="left:78.74%;top:43.61%"><b>93°</b></span>
+            <span class="met-hi" style="left:93.47%;top:53.1%"><b>100°</b></span>
+            <span class="met-hi" style="left:13.47%;top:61.79%"><b>62°</b></span>
+            <span class="met-hi" style="left:32.42%;top:70.88%"><b>71°</b></span>
+            <span class="met-hi" style="left:38.74%;top:79.97%"><b>74°</b></span>
+            <span class="met-hi" style="left:19.79%;top:89.06%"><b>65°</b></span>
+            <span class="met-hi" style="left:49.26%;top:98.15%"><b>79°</b></span>
+          </div>
+        </div>
+      </div>
+      <figcaption>Forecasts available around noon Eastern on May 8, 2026, in °F, with the official highs added afterward. Box color shows its width: green is under 2°F, yellow 2–4°F, orange over 4°F.</figcaption>
+    </figure>
+    <p>The official high landed inside the box in only 3 of 11 cities: Denver, Los Angeles and Chicago. In seven of the other eight, it was warmer than the box, so most models there ran too cool. San Francisco was the one city that stayed cooler. Washington’s box was less than 2°F wide, yet the high was 74°F and only HRRR was that warm.</p>
+    <p>I redrew this chart in December 2026. The first version took each model’s warmest value from all its saved runs, some more than a day old. That made the middle forecast about 1°F warmer on average and put 5 highs inside the box instead of 3. This version uses only each model’s newest run, as the system does now. It leaves out the model-by-model correction described below.</p>
+    <details>
+      <summary>All 11 cities in numbers</summary>
+      <div>
+        <table class="met-table">
+          <thead><tr><th scope="col">City</th><th scope="col">Middle half</th><th scope="col">Official high</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Austin</th><td>75.5–80.0</td><td>81</td><td>1.0° above</td></tr>
+          <tr><th scope="row">Denver</th><td>66.0–69.0</td><td>68</td><td>Inside</td></tr>
+          <tr><th scope="row">San Francisco</th><td>61.1–64.0</td><td>60</td><td>1.1° below</td></tr>
+          <tr><th scope="row">Los Angeles</th><td>66.5–69.3</td><td>69</td><td>Inside</td></tr>
+          <tr><th scope="row">Miami</th><td>90.2–92.8</td><td>93</td><td>0.2° above</td></tr>
+          <tr><th scope="row">Las Vegas</th><td>96.9–99.0</td><td>100</td><td>1.0° above</td></tr>
+          <tr><th scope="row">Boston</th><td>59.3–61.2</td><td>62</td><td>0.8° above</td></tr>
+          <tr><th scope="row">Philadelphia</th><td>67.0–68.9</td><td>71</td><td>2.1° above</td></tr>
+          <tr><th scope="row">Washington</th><td>70.5–72.2</td><td>74</td><td>1.8° above</td></tr>
+          <tr><th scope="row">Chicago</th><td>64.6–66.0</td><td>65</td><td>Inside</td></tr>
+          <tr><th scope="row">New Orleans</th><td>75.6–77.0</td><td>79</td><td>2.0° above</td></tr>
+          </tbody>
+        </table>
+        <p>All values in °F.</p>
+      </div>
+    </details>
+  </section>
 
-  <div class="modal-section">
-    <div class="modal-section-label">Limitations and Next Steps</div>
-    <ul class="detail-list">
-      <li>Limitation: no full historical archive calibration framework; risk analysis could be more efficient by optimizing the probabilistic framework.</li>
-      <li>What is strong today: detailed event analysis, uncertainty diagnostics, and reliability controls that make reasoning auditable on the most difficult regimes.</li>
-      <li>Near-term next steps: continue targeted failure-regime research and convert those findings into explicit code and documentation updates; research a more efficient Bayesian framework for risk analysis.</li>
+  <section>
+    <h3>How it works</h3>
+    <ol class="met-steps">
+      <li><b>Collect the data.</b> Airport readings, nearby stations and the newest run of each weather model.</li>
+      <li><b>Apply the city’s rules.</b> Each city has its own, such as sea breezes in San Francisco or cold air trapped near the ground in Washington.</li>
+      <li><b>Measure the disagreement.</b> See how far apart the models are, and set aside anything out of date.</li>
+      <li><b>Forecast the high.</b> Give the most likely high and how sure the system is.</li>
+    </ol>
+    <p>After each miss, I review what went wrong and update that city’s rules.</p>
+  </section>
+
+  <section>
+    <h3>Is it getting better?</h3>
+    <p>This fall I made three changes: use only each model’s newest run, correct each model for its recent average error at that airport, and take the middle of five models instead of all of them. The average miss got smaller at all three hours I tested.</p>
+    <figure>
+      <table class="met-table met-table--results">
+        <thead><tr><th scope="col">Forecast made at</th><th scope="col">Before</th><th scope="col">Now</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">6 AM</th><td>1.39°F</td><td><b>1.10°F</b></td></tr>
+          <tr><th scope="row">10 AM</th><td>1.35°F</td><td><b>1.00°F</b></td></tr>
+          <tr><th scope="row">2 PM</th><td>0.98°F</td><td><b>0.64°F</b></td></tr>
+        </tbody>
+      </table>
+      <figcaption>Average miss on the day’s high. Seven cities, every day from November 20 to December 24, 2026.</figcaption>
+    </figure>
+    <p>The other four cities improved too, from 1.54°F to 1.18°F at 10 AM. Using only the newest runs wasn’t enough by itself. In my tests, that change alone made the 10 AM miss worse, at 1.83°F, because the old runs’ extra warmth had been hiding how cool the models ran. Each model needs its own correction too.</p>
+  </section>
+
+  <section>
+    <h3>What I don’t know yet</h3>
+    <ul class="met-list">
+      <li>This is five weeks of late fall and early winter, and it compares the system with my own older method. It covers all days, not only tricky ones. I’ll test again in spring and summer.</li>
+      <li>I chose the five models after seeing earlier results, so the gain may be smaller on new days.</li>
+      <li>One of the five, a commercial forecast, did better by itself: 1.04°F, 0.95°F and 0.52°F at the same three hours. Part of that is because its numbers were fresher.</li>
+      <li>Choosing different models for different weather patterns didn’t help. It missed by 1.57°F on average, against 1.42°F for using the same five every day.</li>
     </ul>
-  </div>
-</div>
+  </section>
+
+  <footer class="met-foot">
+    <details>
+      <summary>Terms</summary>
+      <dl>
+        <div><dt>NBM</dt><dd>The National Blend of Models, NOAA’s hourly mix of forecasts from U.S. and other weather models. I use it here to stand in for a typical weather app.</dd></div>
+        <div><dt>HRRR</dt><dd>High-Resolution Rapid Refresh, a NOAA model with 3 km detail that updates every hour.</dd></div>
+        <div><dt>Official high</dt><dd>The daily high in the National Weather Service climate report for that airport.</dd></div>
+        <div><dt>Focus model</dt><dd>A model I picked by hand for that city, based on recent accuracy and known strengths. Los Angeles, New Orleans and Miami had none set.</dd></div>
+      </dl>
+    </details>
+    <details>
+      <summary>About the charts and data</summary>
+      <ul>
+        <li>Airport readings on the two line charts come every five minutes, rounded to whole degrees Celsius. They can differ from the official high by about 1°F.</li>
+        <li>The blue line uses the newest saved NBM forecast for each hour. The orange line is a single HRRR run, the latest one issued at least an hour before the high.</li>
+        <li>The spread chart uses the newest run of each model that had arrived by 12:03 PM Eastern and reached that evening. The black line in each box is the middle forecast. An orange ring means HRRR was also a focus model. Small gray dots repeat values that sit far from the rest.</li>
+        <li>The accuracy test corrects each model using its average miss at that airport over the previous 60 days.</li>
+      </ul>
+    </details>
+    <p>Sources: <a href="https://vlab.noaa.gov/web/mdl/nbm" target="_blank" rel="noopener noreferrer">NBM</a> · <a href="https://rapidrefresh.noaa.gov/hrrr/" target="_blank" rel="noopener noreferrer">HRRR</a> · <a href="https://mesonet.agron.iastate.edu/nws/clitable.php" target="_blank" rel="noopener noreferrer">official highs</a> · <a href="https://mesonet.agron.iastate.edu/request/download.phtml" target="_blank" rel="noopener noreferrer">hourly airport reports</a> · <a href="https://www.ncei.noaa.gov/products/land-based-station/automated-surface-weather-observing-systems" target="_blank" rel="noopener noreferrer">five-minute airport readings</a></p>
+  </footer>
+</article>
